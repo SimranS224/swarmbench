@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102e29">
-<title>SwarmBench — The order effect</title>
-<meta name="description" content="A reproducible audit of 96 model decisions on six scientific figures. Explore each choice and contribute a replication.">
+<title>SwarmBench — Math & health findings</title>
+<meta name="description" content="Explore a one-byte math puzzle, a ClinVar evidence audit and scientific reproducibility results.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f7f0;color:#122f29;font:16px/1.55 system-ui}main{width:min(1100px,91%);margin:auto}
 header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding:23px 0;border-bottom:1px solid #cccec4}nav{font-size:14px;gap:22px}a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
@@ -17,43 +17,76 @@ button:hover,button[aria-pressed=true]{background:#36594d;outline:1px solid #ddf
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:42px 0 56px}.tiles article{border-top:1px solid #acbcaf;padding-top:15px}.num{font:normal 54px Georgia;letter-spacing:-.05em;display:block}
 details{border-top:1px solid #b5c2b8;padding:16px 0}summary{cursor:pointer;font-weight:600}footer{margin:40px 0;padding:30px;background:#e4ecdb;border-radius:18px}
 @media(max-width:750px){.hero,.tiles{grid-template-columns:1fr;gap:9px}.hero{padding:30px 0}.hero p{font-size:16px}nav{gap:13px;font-size:12px}nav a:first-child{display:none}.logo{font-size:19px}.grid{grid-template-columns:1.85fr repeat(6,1fr);gap:3px}.grid span{font-size:11px}.grid small{font-size:10px}button{gap:2px;padding:4px;align-content:center}button i{height:10px;width:6px}.board{margin:0 -2vw}.decision{font-size:11px}.tiles{gap:15px;margin:25px 0}.num{font-size:42px}.cta{padding:9px 12px}.tiles p{margin:5px 0}}
+.hero{grid-template-columns:1.25fr 1fr;align-items:center;padding:50px 0}h1{font-size:clamp(47px,6.4vw,80px)}
+.study{border-top:1px solid #acbcaf;padding:36px 0 44px;display:grid;grid-template-columns: .87fr 1.13fr;gap:5%;align-items:center}
+.study h2{font-size:clamp(32px,3.6vw,46px);margin-top:14px;line-height:1.04}.study .board{padding:clamp(18px,2.6vw,32px)}
+.study p{font-size:16px}.study details{font-size:14px;padding:12px 0}.study details p{font-size:14px}
+.study .board p{font-size:14px}.study .board strong{color:#c4ef94}.bar{height:17px;margin:8px 0 18px;background:#33554b;border-radius:4px;overflow:hidden}.bar i{display:block;background:#beec94;height:100%}.bar.peach i{background:#ffa686}
+.segment{display:flex;gap:5px}.segment button{font-size:13px;min-height:32px;padding:5px 10px}button[aria-pressed=true]{background:#c3eb9c;color:#15382d}
+.tagline{font:normal 40px Georgia;letter-spacing:-.035em;display:block;margin:20px 0 3px}
+label{font-size:13px}select{display:block;width:100%;font:normal 18px system-ui;background:#f8f7f0;color:#133b31;padding:8px;border-radius:6px;margin:6px 0;border:none}.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+#decode{border-top:1px solid #426056;padding-top:15px}.board .row{font-size:14px;gap:6px}
+#sweep{display:grid;grid-template-columns:repeat(11,1fr);height:150px;gap:6px;align-items:end;margin:22px 0 10px;border-bottom:1px solid #74988b}
+#sweep button{min-height:6px;background:#f4a282;display:block;padding:0;border-radius:5px 5px 0 0;width:100%}#sweep button:last-child{background:#bcf193}#sweep button[aria-pressed=true]{outline:2px solid white;outline-offset:2px}
+#curve{min-height:44px}#mosaic{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:18px}#mosaic i{background:#53746a;height:24px;border-radius:4px}#mosaic i.hit{background:#c2ef94}
+#math .board{background:#183936}.cta:hover{background:#176247}
+@media(max-width:750px){.study,.hero{grid-template-columns:1fr;gap:18px}.hero{padding:28px 0}.study{padding:26px 0 32px}nav a:first-child{display:inline}nav{gap:10px}header{gap:8px}.study .board{margin:0}.hero p{margin:0}header nav .cta{font-size:12px;padding:7px 10px}}
 </style>
-<main><header><div class="logo"><i></i>SwarmBench</div><nav><a href="#methods">Methods</a><a href="evidence.json">Data ↓</a><a class="cta" href="#join">Contribute ↗</a></nav></header>
-<div class="hero"><div><div class="tag">Study 01　/　Exploratory · 17 Dec 2026</div><h1>Same evidence.<br><em>Different choice.</em></h1></div><p>We asked a small AI model to choose the simulation file that reproduces a scientific figure. Reordering the options changed its choice in <strong>35 of 36</strong> strategy–figure combinations.</p></div>
-<section class="board"><div class="row"><small>96 decisions　/　6 BioModels figures</small><div class="legend"><span><i class="yes"></i>Pass</span><span><i class="no"></i>Miss</span><span><i class="na"></i>No solution</span></div></div>
-<div class="matrix" id="matrix">Loading decisions…</div><small>One mark per ordering · Choose a cell to inspect</small>
-<div id="detail" aria-live="polite"></div></section>
-<section class="tiles"><article><small>01　/　Exception</small><span class="num">#793</span><p>Only one strategy kept picking the same file for a figure. It held the letters fixed as the files moved. A preference for one letter could explain the result.</p></article>
-<article><small>02　/　Scoring</small><span class="num">4 of 6</span><p>Only four figures had a passing option. Cases 79 and 720 count toward choice consistency, but we exclude them from the success rate.</p></article>
-<article><small>03　/　Robustness</small><span class="num">1 of 24</span><p>Across six strategies and four solvable figures, just one combination passed in every order. These comparisons share cases and a model.</p></article></section>
-<section id="methods"><h2>Check the evidence</h2>
-<details open><summary>What was measured?</summary><p>We ran Qwen2.5 1.5B Instruct locally on exe.dev. Each strategy saw all possible file orders for each figure. We matched selected filenames to previously recorded numerical checks. We did not rerun the underlying simulations. The result describes one model on six known cases.</p></details>
-<details><summary>How did the strategies differ?</summary><p>Index and Letters label options by position. Fixed letters keeps each file’s letter across permutations. Evidence first moves the text above the choices. Curves first prioritizes curves and timing. Hidden names removes filenames. Earlier outcomes informed the search, so the winning strategy needs a new evaluation.</p></details>
-<details><summary>Can I reproduce the scores?</summary><p>Download the <a href="evidence.json">decision table</a> or use the <a href="https://github.com/SimranS224/swarmbench">Python replay</a>. It checks each permutation and computes scores by case. The input files come from the <a href="https://github.com/sys-bio/Developing-a-workflow-for-creating-OMEX-files/tree/72e4c0693c2d5945587d58c4087a6faba1dc6c77">Xu archive</a>.</p></details></section>
-<footer id="join"><small>Open call　/　Replication</small><h3>Can you explain figure 793?</h3><p>Start with a five-minute recount, challenge our interpretation, or suggest a fresh set of figures. Proposals enter a review queue before any compute runs.</p><a class="cta" href="https://github.com/SimranS224/swarmbench/issues/new/choose">Submit a study or review ↗</a></footer></main>
+<main><header><div class="logo"><i></i>SwarmBench</div><nav><a href="#health">Health</a><a href="#math">Math</a><a class="cta" href="#join">Contribute ↗</a></nav></header>
+<div class="hero"><div><div class="tag">Research notebook　/　December 2026</div><h1>Math &amp; health<br><em>findings.</em></h1></div><p>Can a database give a misleading picture even when the totals are right? Explore two ways it happens, then see how we checked the software used to reproduce research.</p></div>
+<section class="study" id="health"><div><small class="tag">01　/　Health data · Repeated in two cohorts</small><h2>Which genetic records get left out?</h2>
+<p>We followed 35,061 ClinVar records where three submissions disagreed. When two leaned benign, the disagreement was more likely to clear by July than when two were uncertain.</p>
+<p><b>Why it matters</b>　Judging an AI only on cases that cleared gives one group disproportionate weight. We haven’t shown whether that changes AI rankings or patient outcomes.</p>
+<details><summary>How we counted</summary><p>We grouped benign and likely benign together. A conflict cleared if the July label was benign, likely benign or uncertain. We excluded 2025 IDs from 2026. Genes and submitters can recur. This measures archive updates, not whether a classification is medically correct.</p>
+<a href="method.md">Cohort rules and dates</a> · <a href="https://www.ncbi.nlm.nih.gov/clinvar/">ClinVar</a></details></div>
+<div class="board"><div class="row"><small>January → July</small><div class="segment"><button id="y25">2025</button><button id="y26">2026</button></div></div>
+<div id="rates" aria-live="polite"></div></div></section>
+<section class="study" id="math"><div><small class="tag">02　/　Applied math · Controlled experiment</small><h2>Right count. Wrong record. Can we find the swap?</h2><p>We deliberately replaced one record with another in batches of up to 14. The count never changed. Adding a one-byte check let us locate <b>5,754 of 5,754</b> planted swaps. Consecutive labels uniquely located 3,876.</p>
+<p>We applied a known mathematical construction from Edgar Arakelyan’s Erdős work. This solves a narrow audit problem. It doesn’t settle Erdős #530 or establish that the database contained these errors.</p>
+<details><summary>Why one byte works</summary><p>There are 14 × 13 = 182 ways to remove one slot and add another. With these Singer labels, each ordered subtraction gives a different remainder modulo 183. The remainder fits in one byte. We require a trusted reference, a known batch and exactly one substitution. Multiple changes can look identical.</p><a href="https://github.com/earakely-scale/erdos/blob/319a331ca64868ebbc68d98294c64b13314a2ac8/experiments/erdos530/check.py">Source of the labels</a> · <a href="method.md">Audit method</a></details></div>
+<div class="board"><small>Try a swap　/　Illustrative batch</small><h3>Move one record</h3><p>Pick two different slots. The decoder gets only the change in the checksum.</p>
+<div class="pair"><label>Remove slot<select id="lost"></select></label><label>Add slot<select id="extra"></select></label></div>
+<p id="equation"></p><div id="decode" aria-live="polite"></div></div></section>
+<section class="study" id="coverage"><div><small class="tag">03　/　Reproducibility · Archive check</small><h2>Does one curve verify an entire figure?</h2><p>Figure 4 of BioModels 932 contains 11 simulated conditions. The archived spreadsheet has one biomass series. Only the last condition matched it within the 1% tolerance.</p>
+<p>A checker that accepts a file simply because the column exists could miss ten unverified curves. This finding concerns the reference file. The original figure and simulation recipe still exist.</p><a href="https://github.com/sys-bio/Developing-a-workflow-for-creating-OMEX-files/tree/72e4c0693c2d5945587d58c4087a6faba1dc6c77/BIOMD0000000932/omex-Fig4">View the original archive ↗</a></div>
+<div class="board"><small>Maximum error · % of archived range</small><h3>1 of 11 matched</h3><div id="sweep"></div><div class="row"><small>Gp 1.0</small><small>Gp 10.0</small></div><p id="curve" aria-live="polite"></p>Choose a bar to see the error. The green mark shows the match at near-zero error.</div></section>
+<section class="study" id="order"><div><small class="tag">04　/　AI evaluation · Exploratory</small><h2>Does the order of the choices matter?</h2><p>We shuffled simulation files without changing the evidence. A small model changed its choice in 35 of 36 comparisons. Six strategies shared the same six figures.</p><a class="cta" href="order.html">Inspect all 96 decisions ↗</a></div><div class="board"><small>One cell per strategy and figure</small><div id="mosaic"></div><p><strong>Only one stayed consistent.</strong> Fixed letters on figure 793. The model could have favored the letter itself.</p></div></section>
+<footer id="join"><small>Open research</small><h3>Help check the findings</h3><p>Share a recount, an alternative explanation or a new question using public data.</p><nav><a class="cta" href="https://github.com/SimranS224/swarmbench/issues/new/choose">Contribute ↗</a><a href="findings.json">Download aggregate data ↓</a><a href="method.md">Methods</a></nav></footer></main>
 <script>
-const matrix=document.querySelector('#matrix'), detail=document.querySelector('#detail');
-const labels=['Index','Letters','Fixed letters','Evidence first','Curves first','Hidden names'];
-async function render(){
- const data=await (await fetch('evidence.json')).json(),ids=Object.keys(data.grades);
- matrix.innerHTML='<div class="grid"><small>Strategy</small>'+ids.map(id=>'<small>'+id+'</small>').join('')+'</div>';
- Object.entries(data.decisions).forEach(([name,records],i)=>{
- const row=document.createElement('div');row.className='grid';row.innerHTML='<span>'+labels[i]+'</span>';matrix.append(row);
- for(const id of ids){
- const g=data.grades[id],files=Object.keys(g),valid=Object.values(g).some(Boolean),rows=records.filter(r=>r.id==id),button=document.createElement('button');
- button.setAttribute('aria-label',labels[i]+', figure '+id+', '+rows.filter(r=>g[r.file]).length+' passes in '+rows.length+' orders');
- for(const r of rows){let tile=document.createElement('i');tile.className=!valid?'na':g[r.file]?'yes':'no';button.append(tile)}
- row.append(button);
- button.onclick=()=>{
- matrix.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===button));
- detail.innerHTML='<small>'+labels[i]+' · BioModels '+id+'</small><div class="decision"><small>Files in display order</small><small>Model selection</small></div>';
- for(const r of rows){
- const div=document.createElement('div'),a=document.createElement('span'),b=document.createElement('b');div.className='decision';
- a.textContent=r.order.map(j=>files[j]).join(' → ');b.textContent=(g[r.file]?'✓ ':'× ')+r.file;
- if(!g[r.file])b.className='bad';div.append(a,b);detail.append(div)}
- };if(i===2&&id==='793')button.click()
- }
- })
+const $=id=>document.getElementById(id),labels=[0,1,8,24,37,41,59,107,119,128,134,139,153,181],lookup=new Map();
+for(const [i,a] of labels.entries()){
+ for(const id of ['lost','extra'])$(id).add(new Option(i+1,i));
+ labels.forEach((b,j)=>{if(i!==j)lookup.set((b-a+183)%183,[i+1,j+1])})
 }
-render().catch(()=>matrix.textContent='Could not load decisions. Reload or download the data above.');
+function swap(){
+ const a=labels[$('lost').value],b=labels[$('extra').value],d=(b-a+183)%183;
+ $('equation').textContent='Count change = 0 · Checksum change = ('+b+' − '+a+') mod 183 = '+d;
+ const result=lookup.get(d);
+ $('decode').innerHTML=result?'<small>Decoded from '+d+'</small><strong class="tagline">Slot '+result[0]+' → '+result[1]+'</strong>':'Same slot. Pick two different slots.'
+}
+$('lost').value=5;$('extra').value=0;$('lost').onchange=$('extra').onchange=swap;swap();
+async function start(){
+ const data=await (await fetch('findings.json')).json();
+ function show(year){
+ for(const y of [2025,2026])$('y'+String(y).slice(-2)).setAttribute('aria-pressed',y===year);
+ const groups=Object.values(data.clinvar[year]).map(g=>{let k=g.benign+g.uncertain,n=k+g.conflicting;return {k,n,p:100*k/n}});
+ const [a,b]=groups;
+ $('rates').innerHTML='<strong class="tagline">'+(a.p/b.p).toFixed(2)+'× as likely</strong><p>Conflicts cleared by July · scale 0–4%</p>'+groups.map((g,i)=>'<div class="row"><span>'+(i?'Two uncertain':'Two benign-side')+'</span><b>'+g.p.toFixed(2)+'%</b></div><div class="bar '+(i?'peach':'')+'"><i style="width:'+g.p*25+'%"></i></div><p>'+g.k+' of '+g.n.toLocaleString('en-US')+' records</p>').join('')+'<p>Gap of '+(a.p-b.p).toFixed(2)+' percentage points. The benign-side majority made up <strong>'+ (100*a.n/(a.n+b.n)).toFixed(1)+'%</strong> of all cases and <strong>'+(100*a.k/(a.k+b.k)).toFixed(1)+'%</strong> of those that cleared.</p>'
+ }
+ $('y25').onclick=()=>show(2025);$('y26').onclick=()=>show(2026);show(2026);
+ for(const c of data.coverage.conditions){
+ const btn=document.createElement('button'),err=100*c.peak_error_as_fraction_of_csv_range;
+ btn.style.height=err/35*100+'%';btn.setAttribute('aria-label','Gp '+c.initial_Gp+', error '+err.toFixed(4)+'%');
+ btn.onclick=()=>{for(const b of $('sweep').children)b.setAttribute('aria-pressed',b===btn);
+ $('curve').textContent='Initial Gp '+c.initial_Gp.toFixed(1)+' · '+err.toFixed(err<1?4:2)+'% error · '+(c.within_one_percent?'Within tolerance':'Outside tolerance')};
+ $('sweep').append(btn);if(c.within_one_percent)btn.click()
+ }
+ const e=await (await fetch('evidence.json')).json();
+ for(const [name,records] of Object.entries(e.decisions))for(const id of Object.keys(e.grades)){
+ const cell=document.createElement('i');cell.title=name+' · '+id;
+ if(new Set(records.filter(r=>r.id==id).map(r=>r.file)).size===1)cell.className='hit';
+ $('mosaic').append(cell)
+ }
+}
+start().catch(()=>{$('rates').textContent='Reload to see the archive data.'})
 </script></html>

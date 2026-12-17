@@ -1,0 +1,111 @@
+{
+  "clinvar": {
+    "2025": {
+      "benign_majority": {
+        "conflicting": 10232,
+        "benign": 343,
+        "uncertain": 4
+      },
+      "uncertain_majority": {
+        "conflicting": 14237,
+        "benign": 25,
+        "uncertain": 28
+      }
+    },
+    "2026": {
+      "benign_majority": {
+        "conflicting": 3331,
+        "benign": 67,
+        "uncertain": 1
+      },
+      "uncertain_majority": {
+        "conflicting": 6775,
+        "benign": 10,
+        "uncertain": 8
+      }
+    }
+  },
+  "checksum": {
+    "2025": {
+      "records": 24869,
+      "shards": 1777,
+      "resolved_records": 400,
+      "injected_substitutions": 4742,
+      "exactly_localized": 4742,
+      "unique_using_sequential_labels": 3182
+    },
+    "2026": {
+      "records": 10192,
+      "shards": 729,
+      "resolved_records": 86,
+      "injected_substitutions": 1012,
+      "exactly_localized": 1012,
+      "unique_using_sequential_labels": 694
+    }
+  },
+  "coverage": {
+    "plotted_biomass_divisor": 10.0,
+    "id": 932,
+    "figure": "4",
+    "csv_rows": 101,
+    "csv_biomass_columns": 1,
+    "csv_initial_Gp": 10.0,
+    "conditions": [
+      {
+        "initial_Gp": 1.0,
+        "peak_error_as_fraction_of_csv_range": 0.2981553458864649,
+        "within_one_percent": false
+      },
+      {
+        "initial_Gp": 1.9,
+        "peak_error_as_fraction_of_csv_range": 0.3327831639264531,
+        "within_one_percent": false
+      },
+      {
+        "initial_Gp": 2.8,
+        "peak_error_as_fraction_of_csv_range": 0.32785081268081223,
+        "within_one_percent": false
+      },
+      {
+        "initial_Gp": 3.7,
+        "peak_error_as_fraction_of_csv_range": 0.300773625558015,
+        "within_one_percent": false
+      },
+      {
+        "initial_Gp": 4.6,
+        "peak_error_as_fraction_of_csv_range": 0.2620246611304365,
+        "within_one_percent": false
+      },
+      {
+        "initial_Gp": 5.5,
+        "peak_error_as_fraction_of_csv_range": 0.26231900115753637,
+        "within_one_percent": false
+      },
+      {
+        "initial_Gp": 6.4,
+        "peak_error_as_fraction_of_csv_range": 0.24995941884096096,
+        "within_one_percent": false
+      },
+      {
+        "initial_Gp": 7.3,
+        "peak_error_as_fraction_of_csv_range": 0.20114917058956872,
+        "within_one_percent": false
+      },
+      {
+        "initial_Gp": 8.2,
+        "peak_error_as_fraction_of_csv_range": 0.15587223064105926,
+        "within_one_percent": false
+      },
+      {
+        "initial_Gp": 9.1,
+        "peak_error_as_fraction_of_csv_range": 0.08278919265353378,
+        "within_one_percent": false
+      },
+      {
+        "initial_Gp": 10.0,
+        "peak_error_as_fraction_of_csv_range": 1.9633767868254766e-05,
+        "within_one_percent": true
+      }
+    ]
+  }
+}
