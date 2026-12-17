@@ -1,0 +1,18 @@
+{
+  "count_and_total": {
+    "correct": 26,
+    "total": 52,
+    "false_accepts": 26,
+    "false_rejects": 0,
+    "pairs_correct": 0,
+    "pairs": 26
+  },
+  "replay": {
+    "correct": 52,
+    "total": 52,
+    "false_accepts": 0,
+    "false_rejects": 0,
+    "pairs_correct": 26,
+    "pairs": 26
+  }
+}

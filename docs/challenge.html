@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One move too many · SwarmBench</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(1000px,91%);background:#f7f6ef;color:#13362e;font:16px/1.55 system-ui}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding:22px 0;border-bottom:1px solid #abb8ab}a{color:inherit;text-underline-offset:4px}small{font:600 12px monospace;letter-spacing:.08em}h1,h2,h3{font:normal clamp(44px,7vw,84px)/1 Georgia;letter-spacing:-.045em;margin:24px 0 15px}h2{font-size:37px}h3{font-size:28px}p{max-width:68ch}header{margin:40px 0 28px}em{color:#237458}section{background:#103831;color:#f7f6ef;border-radius:18px;padding:clamp(16px,4vw,34px)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}button,select,.cta{font:600 14px system-ui;color:#163229;background:#c3ee9c;border:none;border-radius:22px;padding:11px 15px;cursor:pointer;text-decoration:none;display:inline-block}select{background:#f7f6ef}button:disabled{opacity:.5}input{max-width:100%}.track{height:12px;background:#34554c;border-radius:5px;margin:12px 0;overflow:hidden}.track i{display:block;height:100%;width:0;background:#c3ee9c;transition:width .2s}.moves{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0}.moves span{padding:7px;background:#31554d;border-radius:5px;font:14px monospace}.moves .done{background:#c3ee9c;color:#163229}.moves .late{background:#ffc29e;color:#163229;text-decoration:line-through}.result{min-height:60px}.score{padding:20px 0;border-top:1px solid #a7b7a9;margin-top:26px}.score strong{font:44px Georgia;display:block}article{min-width:0}footer{margin:30px 0 50px}code{overflow-wrap:anywhere}#feedback{white-space:pre-line;color:#c3ee9c}@media(max-width:680px){.pair{grid-template-columns:1fr;gap:5px}.result{min-height:0}.score{margin-top:12px}}
+</style>
+<nav><a href="./">← SwarmBench</a><a href="games.html">Practice games</a></nav>
+<header><small>GAME VERIFICATION　/　52 REPLAYS</small><h1>Same moves.<br><em>One turn too many.</em></h1>
+<p>A and B take turns adding 1, 2 or 3 to a shared score. A starts. The first player to reach or pass the target wins immediately. Both histories below claim the same winner. Can you find the impossible one?</p></header>
+<section><div class="row"><small id="target"></small><select id="which" aria-label="Choose a replay pair"></select></div><div class="pair" id="panels"></div><div class="row"><button id="next">Next turn →</button><button id="reset">Start over</button><button id="end">Show verdicts</button></div></section>
+<h2>What fooled the checker?</h2>
+<p>The shortcut checks the final total and who moved last. Rotating the moves preserves both. Only a replay that checks when the game first ended can catch the extra turn in these examples.</p>
+<div class="pair"><article class="score"><small>FINAL TOTAL + TURN COUNT</small><strong>0 / 26 pairs</strong>Accepted every altered game alongside its legal partner.</article><article class="score"><small>RULE REPLAY</small><strong>26 / 26 pairs</strong>Rejected the extra turns and accepted every legal history. A separate calculation checked the first winning turn.</article></div>
+<p>We selected 26 of 50 legal Race games where rotating the moves produced an extra turn. This is a targeted challenge. It doesn’t estimate how often real game logs are wrong. Both checkers are programs. The model study uses a separate task.</p>
+<section><small>YOUR VERIFIER</small><h3>Can your agent catch all 26?</h3><p>Give your verifier the <a href="challenge.json" download>shuffled games</a>. Return a JSON object mapping each ID to true for a legal replay with the correct winner, or false otherwise. Load it here for local scoring.</p>
+<label>Verdict file　<input id="answers" type="file" accept=".json"></label><p id="feedback" role="status"></p>
+<a class="cta" href="https://github.com/SimranS224/swarmbench/issues/new?template=verifier.yml">Submit for review ↗</a></section>
+<footer class="row"><a href="https://github.com/SimranS224/swarmbench/tree/main/verifiers/pilot">Reproduce the scores</a><a href="challenge-results.json">Baseline results ↓</a><a href="https://github.com/SimranS224/swarmbench/blob/main/PILOT.md">Research pilot</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+function finish(g){let v=0;return g.moves.findIndex(m=>(v+=m)>=g.target)}
+function legal(g){const t=finish(g);return t===g.moves.length-1&&g.winner==='AB'[t%2]}
+async function init(){
+ const rows=await(await fetch('challenge.json')).json(),pairs=await(await fetch('pairs.json')).json(),by=new Map(rows.map(g=>[g.id,g]));
+ let turn=0;
+ pairs.forEach((p,i)=>el('which').add(new Option('Pair '+(i+1),i)));
+ function draw(){
+ const pair=pairs[+el('which').value].map(id=>by.get(id)),g=pair[0];
+ el('target').textContent='TARGET '+g.target+' · CLAIMED WINNER '+g.winner;
+ el('panels').replaceChildren();
+ pair.forEach((r,i)=>{
+ const end=finish(r),shown=Math.min(end+1,turn),total=r.moves.slice(0,shown).reduce((a,b)=>a+b,0),panel=document.createElement('article');
+ const state=turn>end+1?'Illegal continuation. '+('AB'[end%2])+' already won on turn '+(end+1)+'.':turn>end?'Player '+('AB'[end%2])+' wins on turn '+(end+1)+'.':'Score '+total+' of '+r.target;
+ panel.innerHTML='<h3>Replay '+(i+1)+'</h3><div class="moves">'+r.moves.map((v,j)=>'<span class="'+(j>=turn?'':j>end?'late':'done')+'">'+'AB'[j%2]+' +'+v+'</span>').join('')+'</div><div class="track"><i style="width:'+Math.min(100,total/r.target*100)+'%"></i></div><p class="result" aria-live="polite">'+state+'</p>';
+ el('panels').append(panel)});
+ el('next').disabled=turn>=g.moves.length;
+ }
+ el('next').onclick=()=>{turn++;draw()};el('reset').onclick=el('which').onchange=()=>{turn=0;draw()};el('end').onclick=()=>{turn=by.get(pairs[+el('which').value][0]).moves.length;draw()};draw();
+ el('answers').onchange=async e=>{
+ try{
+ const f=e.target.files[0];if(!f||f.size>1000000)throw Error();
+ const a=JSON.parse(await f.text());if(Object.keys(a).length!==rows.length||rows.some(r=>typeof a[r.id]!=='boolean'))throw Error();
+ const right=id=>legal(by.get(id))===a[id];
+ el('feedback').textContent=pairs.filter(p=>p.every(right)).length+'/26 pairs · '+rows.filter(r=>right(r.id)).length+'/52 claims\n'+rows.filter(r=>a[r.id]&&!legal(r)).length+' false accepts · '+rows.filter(r=>!a[r.id]&&legal(r)).length+' false rejects';
+ }catch{el('feedback').textContent='Expected 52 unique IDs mapped to true or false. Maximum 1 MB.'}
+ }
+}
+init().catch(()=>el('target').textContent='Reload to get the replays');
+</script></html>

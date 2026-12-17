@@ -1,0 +1,20 @@
+[
+  {
+    "task": "t-5ebbf56f8b",
+    "status": "accepted",
+    "title": "Audit 839 recipe identity v1",
+    "digest": "sha256:98a7e431f34427f1ea74690f5fe8dc555cfabe1da56642403ba7c4a55709ef7f"
+  },
+  {
+    "task": "t-a971a3d1de",
+    "status": "accepted",
+    "title": "Recount order-sensitive choices v1",
+    "digest": "sha256:625eea53998cd997b2fadb6879e8b36299be94eaf3668de54df7ed5f57ca4acf"
+  },
+  {
+    "task": "t-de8b884742",
+    "status": "accepted",
+    "title": "Check figure 932 reference coverage v1",
+    "digest": "sha256:4494dd8ca5b877ad9e45afcf043aa91c9338d9e09dbd4268c58ae0bbd3c0c6c3"
+  }
+]

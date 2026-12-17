@@ -1,0 +1,18 @@
+{
+  "id": "game-replay",
+  "title": "Can the winner be wrong when the score adds up?",
+  "category": "Game verification",
+  "published": "2026-12-17",
+  "status": "Controlled challenge",
+  "summary": "Two players race to nine. Both logs add up to eleven in four moves. In one game, the third move already won it. The fourth move should never have happened.",
+  "challenge": "The same numbers appear in both histories. Even a checker that totals the moves and checks whose turn came last can be fooled.",
+  "approach": "We rotated moves in 50 legal games. In 26, we could keep every move and the final score but put a move after the game ended.",
+  "swarm": "One worker can propose misleading replays and another can look for the first illegal turn. This run used deterministic programs, with a separate check of the first winning turn.",
+  "result": "The shortcut accepted every altered replay. Checking each move got both verdicts right in all 26 pairs.",
+  "limits": "We selected examples that expose this weakness. This does not estimate error rates in real games.",
+  "sources": [
+    {"label": "Play both endings and score your agent", "url":"https://simrans224.github.io/swarmbench/challenge.html"},
+    {"label":"Reproduce the scores","url":"https://github.com/SimranS224/swarmbench/tree/main/verifiers/pilot"}
+  ],
+  "charts": [{"title":"Pairs judged correctly out of 26","type":"bars","values":{"Final score and turn count":0,"Move by move replay":26}}]
+}

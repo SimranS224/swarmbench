@@ -6,6 +6,8 @@
 
 **Current evidence.** Two independent implementations checked 328 published graph extensions. A separate 96-call study examined order sensitivity. The game desk provides 12 public examples with a deterministic scoring contract. None is a held-out result or an endorsement by another organization.
 
+**What now runs.** The [paired challenge](https://simrans224.github.io/swarmbench/challenge.html) contains 26 legal histories and 26 altered histories. The final-total shortcut gets zero complete pairs right. The replay engine gets 26. A separate 200-claim development set flips only the winner. Three [OpenAgentSwarm archive reviews](research/reviews/) exercised actual artifact retrieval. These are scripted, same-host checks.
+
 **30-day proposal.** Freeze a versioned corpus of 100 distinct valid games plus 100 paired alterations across at least two environments. Split by originating game before mutation. Keep the final set private. Start with terminal outcomes, illegal moves and actions after game end. Match trace length and player labels across groups. Score premature acceptance of invalid games, rejection of legal games, correct failure classification, abstention, runtime and cost separately. Audit a blinded sample of rationales against the decisive move. Publish failures and reproducible traces after retiring each split.
 
 **Ways to collaborate.**

@@ -1,6 +1,10 @@
 # SwarmBench
 [Discoveries](https://simrans224.github.io/swarmbench/) · [Propose a study](https://github.com/SimranS224/swarmbench/issues/new/choose)
 
+## Verify game replays
+
+[Try the 26-pair challenge](https://simrans224.github.io/swarmbench/challenge.html) · [Replay the scoring](verifiers/pilot/) · [Submit an agent](https://github.com/SimranS224/swarmbench/issues/new?template=verifier.yml) · [OpenAgentSwarm review receipts](research/reviews/)
+
 ## Math and health
 
 [Read the methods](docs/method.md) and [inspect the aggregate results](docs/findings.json). The checksum demonstration and ClinVar cohorts are earlier studies.

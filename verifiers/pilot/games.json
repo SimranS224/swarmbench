@@ -1,0 +1,3238 @@
+[
+  {
+    "game": "race",
+    "target": 22,
+    "moves": [
+      3,
+      1,
+      3,
+      2,
+      1,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2
+    ],
+    "winner": "B",
+    "id": "0876f6427e3096b6"
+  },
+  {
+    "game": "take",
+    "target": 17,
+    "moves": [
+      1,
+      1,
+      1,
+      3,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2
+    ],
+    "winner": "A",
+    "id": "6c398ebc5df0a185"
+  },
+  {
+    "game": "race",
+    "target": 20,
+    "moves": [
+      1,
+      2,
+      3,
+      2,
+      3,
+      1,
+      2,
+      1,
+      1,
+      3,
+      2
+    ],
+    "winner": "A",
+    "id": "c376bdcc3c41f373"
+  },
+  {
+    "game": "race",
+    "target": 9,
+    "moves": [
+      2,
+      2,
+      1,
+      2,
+      3
+    ],
+    "winner": "B",
+    "id": "1355fe08d735d6ec"
+  },
+  {
+    "game": "take",
+    "target": 22,
+    "moves": [
+      2,
+      3,
+      1,
+      1,
+      1,
+      2,
+      3,
+      3,
+      2,
+      1,
+      2,
+      1
+    ],
+    "winner": "B",
+    "id": "8df7322448c4afcf"
+  },
+  {
+    "game": "take",
+    "target": 13,
+    "moves": [
+      2,
+      3,
+      3,
+      1,
+      1,
+      2,
+      1
+    ],
+    "winner": "B",
+    "id": "90a4b7fc4423d1f9"
+  },
+  {
+    "game": "take",
+    "target": 9,
+    "moves": [
+      3,
+      1,
+      3,
+      1,
+      1
+    ],
+    "winner": "A",
+    "id": "21ac2e5b34a4902d"
+  },
+  {
+    "game": "race",
+    "target": 16,
+    "moves": [
+      2,
+      2,
+      1,
+      3,
+      2,
+      1,
+      2,
+      2,
+      3
+    ],
+    "winner": "B",
+    "id": "6cf004ae83a7d9d7"
+  },
+  {
+    "game": "take",
+    "target": 21,
+    "moves": [
+      1,
+      1,
+      2,
+      1,
+      3,
+      3,
+      2,
+      3,
+      3,
+      2
+    ],
+    "winner": "A",
+    "id": "bc2d4e80fdb7771b"
+  },
+  {
+    "game": "race",
+    "target": 19,
+    "moves": [
+      2,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3
+    ],
+    "winner": "A",
+    "id": "b189a44d484faaa0"
+  },
+  {
+    "game": "take",
+    "target": 19,
+    "moves": [
+      3,
+      3,
+      1,
+      1,
+      2,
+      1,
+      3,
+      1,
+      1,
+      3
+    ],
+    "winner": "B",
+    "id": "3d71703838366250"
+  },
+  {
+    "game": "race",
+    "target": 22,
+    "moves": [
+      3,
+      1,
+      3,
+      3,
+      3,
+      1,
+      1,
+      2,
+      2,
+      1,
+      3
+    ],
+    "winner": "B",
+    "id": "028b4666bef93b15"
+  },
+  {
+    "game": "race",
+    "target": 15,
+    "moves": [
+      3,
+      2,
+      2,
+      1,
+      3,
+      1,
+      2,
+      1
+    ],
+    "winner": "B",
+    "id": "af11a1203a00ea81"
+  },
+  {
+    "game": "take",
+    "target": 18,
+    "moves": [
+      2,
+      3,
+      3,
+      3,
+      2,
+      2,
+      3
+    ],
+    "winner": "A",
+    "id": "07c26c04ae00d0ec"
+  },
+  {
+    "game": "take",
+    "target": 22,
+    "moves": [
+      2,
+      3,
+      1,
+      1,
+      1,
+      1,
+      3,
+      2,
+      3,
+      3,
+      1,
+      1
+    ],
+    "winner": "A",
+    "id": "4e91e0f07f354820"
+  },
+  {
+    "game": "take",
+    "target": 19,
+    "moves": [
+      2,
+      3,
+      3,
+      2,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1
+    ],
+    "winner": "A",
+    "id": "30626b2e2cf63107"
+  },
+  {
+    "game": "race",
+    "target": 16,
+    "moves": [
+      3,
+      2,
+      1,
+      1,
+      3,
+      2,
+      2,
+      2
+    ],
+    "winner": "A",
+    "id": "356e0de69dcc4bff"
+  },
+  {
+    "game": "take",
+    "target": 12,
+    "moves": [
+      1,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "winner": "A",
+    "id": "4fe7703a0fad4128"
+  },
+  {
+    "game": "race",
+    "target": 20,
+    "moves": [
+      2,
+      1,
+      2,
+      2,
+      3,
+      1,
+      2,
+      3,
+      1,
+      1,
+      1,
+      2
+    ],
+    "winner": "B",
+    "id": "cda8b823be45d2e9"
+  },
+  {
+    "game": "take",
+    "target": 15,
+    "moves": [
+      1,
+      2,
+      3,
+      1,
+      3,
+      3,
+      2
+    ],
+    "winner": "B",
+    "id": "c4b1e9c0ab50e145"
+  },
+  {
+    "game": "take",
+    "target": 21,
+    "moves": [
+      1,
+      1,
+      2,
+      1,
+      3,
+      3,
+      2,
+      3,
+      3,
+      2
+    ],
+    "winner": "B",
+    "id": "9a82ce56cc93b08e"
+  },
+  {
+    "game": "take",
+    "target": 17,
+    "moves": [
+      1,
+      2,
+      2,
+      1,
+      2,
+      3,
+      2,
+      3,
+      1
+    ],
+    "winner": "B",
+    "id": "fc643a2567f53392"
+  },
+  {
+    "game": "take",
+    "target": 22,
+    "moves": [
+      3,
+      3,
+      3,
+      1,
+      3,
+      1,
+      3,
+      1,
+      2,
+      1,
+      1
+    ],
+    "winner": "A",
+    "id": "27cdfa9d0249c49b"
+  },
+  {
+    "game": "take",
+    "target": 19,
+    "moves": [
+      3,
+      3,
+      1,
+      1,
+      2,
+      1,
+      3,
+      1,
+      1,
+      3
+    ],
+    "winner": "A",
+    "id": "57e51b0537a360cf"
+  },
+  {
+    "game": "take",
+    "target": 20,
+    "moves": [
+      1,
+      3,
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      3,
+      1,
+      1
+    ],
+    "winner": "B",
+    "id": "29a0931834d02b00"
+  },
+  {
+    "game": "race",
+    "target": 15,
+    "moves": [
+      3,
+      2,
+      2,
+      1,
+      3,
+      1,
+      2,
+      1
+    ],
+    "winner": "A",
+    "id": "73334fad46855422"
+  },
+  {
+    "game": "take",
+    "target": 11,
+    "moves": [
+      1,
+      1,
+      3,
+      3,
+      2,
+      1
+    ],
+    "winner": "A",
+    "id": "6d9aae8895bb1838"
+  },
+  {
+    "game": "race",
+    "target": 9,
+    "moves": [
+      2,
+      2,
+      1,
+      2,
+      3
+    ],
+    "winner": "A",
+    "id": "0a24313f0e2596b3"
+  },
+  {
+    "game": "take",
+    "target": 13,
+    "moves": [
+      3,
+      1,
+      2,
+      3,
+      3,
+      1
+    ],
+    "winner": "A",
+    "id": "37f196b02f5795c4"
+  },
+  {
+    "game": "race",
+    "target": 17,
+    "moves": [
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2
+    ],
+    "winner": "A",
+    "id": "b1f29fe01b109672"
+  },
+  {
+    "game": "take",
+    "target": 12,
+    "moves": [
+      2,
+      2,
+      2,
+      3,
+      1,
+      2
+    ],
+    "winner": "B",
+    "id": "7c201f984db01f8c"
+  },
+  {
+    "game": "race",
+    "target": 9,
+    "moves": [
+      1,
+      2,
+      3,
+      1,
+      1,
+      3
+    ],
+    "winner": "B",
+    "id": "13cd57a8aed56a7b"
+  },
+  {
+    "game": "take",
+    "target": 11,
+    "moves": [
+      2,
+      1,
+      2,
+      2,
+      1,
+      2,
+      1
+    ],
+    "winner": "A",
+    "id": "6cff6a065664e09d"
+  },
+  {
+    "game": "take",
+    "target": 21,
+    "moves": [
+      1,
+      1,
+      3,
+      1,
+      3,
+      1,
+      1,
+      1,
+      2,
+      3,
+      3,
+      1
+    ],
+    "winner": "B",
+    "id": "36e9f52e26bb3826"
+  },
+  {
+    "game": "take",
+    "target": 18,
+    "moves": [
+      1,
+      1,
+      3,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      3
+    ],
+    "winner": "A",
+    "id": "eda43a4b9962b1f9"
+  },
+  {
+    "game": "race",
+    "target": 14,
+    "moves": [
+      3,
+      1,
+      3,
+      3,
+      2,
+      3
+    ],
+    "winner": "B",
+    "id": "02a6ac9cd1e5ff24"
+  },
+  {
+    "game": "race",
+    "target": 16,
+    "moves": [
+      3,
+      2,
+      3,
+      1,
+      1,
+      1,
+      3,
+      3
+    ],
+    "winner": "B",
+    "id": "d7cccf902033df44"
+  },
+  {
+    "game": "take",
+    "target": 13,
+    "moves": [
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      3,
+      1
+    ],
+    "winner": "B",
+    "id": "bc0a396c3be3be02"
+  },
+  {
+    "game": "take",
+    "target": 18,
+    "moves": [
+      1,
+      1,
+      3,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      3
+    ],
+    "winner": "B",
+    "id": "bce2044672ef13e7"
+  },
+  {
+    "game": "race",
+    "target": 13,
+    "moves": [
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3
+    ],
+    "winner": "A",
+    "id": "1f90c5ba706ba33d"
+  },
+  {
+    "game": "take",
+    "target": 19,
+    "moves": [
+      2,
+      3,
+      1,
+      2,
+      3,
+      3,
+      1,
+      2,
+      1,
+      1
+    ],
+    "winner": "B",
+    "id": "565dc0239850c1e5"
+  },
+  {
+    "game": "take",
+    "target": 18,
+    "moves": [
+      2,
+      3,
+      3,
+      3,
+      3,
+      1,
+      2,
+      1
+    ],
+    "winner": "A",
+    "id": "1ee7e83b2c260b76"
+  },
+  {
+    "game": "take",
+    "target": 13,
+    "moves": [
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      3,
+      1
+    ],
+    "winner": "A",
+    "id": "9bd0a9f032dd76e3"
+  },
+  {
+    "game": "race",
+    "target": 20,
+    "moves": [
+      1,
+      2,
+      3,
+      2,
+      3,
+      1,
+      2,
+      1,
+      1,
+      3,
+      2
+    ],
+    "winner": "B",
+    "id": "5ebd1a171e0cd368"
+  },
+  {
+    "game": "take",
+    "target": 22,
+    "moves": [
+      2,
+      1,
+      3,
+      2,
+      1,
+      3,
+      2,
+      1,
+      3,
+      2,
+      2
+    ],
+    "winner": "A",
+    "id": "558b459e9bc1644f"
+  },
+  {
+    "game": "race",
+    "target": 9,
+    "moves": [
+      1,
+      3,
+      1,
+      1,
+      2,
+      3
+    ],
+    "winner": "A",
+    "id": "6e7ad14fdbf2eea1"
+  },
+  {
+    "game": "take",
+    "target": 18,
+    "moves": [
+      3,
+      1,
+      3,
+      2,
+      1,
+      1,
+      2,
+      1,
+      3,
+      1
+    ],
+    "winner": "A",
+    "id": "87efdfae5e49cb56"
+  },
+  {
+    "game": "take",
+    "target": 18,
+    "moves": [
+      2,
+      3,
+      3,
+      3,
+      3,
+      1,
+      2,
+      1
+    ],
+    "winner": "B",
+    "id": "3d325ad425793bc1"
+  },
+  {
+    "game": "take",
+    "target": 12,
+    "moves": [
+      2,
+      3,
+      1,
+      1,
+      3,
+      2
+    ],
+    "winner": "A",
+    "id": "9686be50d767acad"
+  },
+  {
+    "game": "race",
+    "target": 16,
+    "moves": [
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      3,
+      1,
+      3,
+      1
+    ],
+    "winner": "A",
+    "id": "b010301e6f86707d"
+  },
+  {
+    "game": "race",
+    "target": 17,
+    "moves": [
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2
+    ],
+    "winner": "B",
+    "id": "37fa7b05ca07200f"
+  },
+  {
+    "game": "race",
+    "target": 13,
+    "moves": [
+      2,
+      1,
+      2,
+      3,
+      2,
+      3
+    ],
+    "winner": "A",
+    "id": "009872fabc4d4559"
+  },
+  {
+    "game": "race",
+    "target": 20,
+    "moves": [
+      1,
+      2,
+      2,
+      2,
+      1,
+      3,
+      1,
+      2,
+      3,
+      2,
+      2
+    ],
+    "winner": "A",
+    "id": "b55bcc84f4297184"
+  },
+  {
+    "game": "race",
+    "target": 14,
+    "moves": [
+      1,
+      2,
+      3,
+      1,
+      3,
+      2,
+      2
+    ],
+    "winner": "B",
+    "id": "9bd90bbb4eff62e7"
+  },
+  {
+    "game": "take",
+    "target": 9,
+    "moves": [
+      2,
+      1,
+      1,
+      1,
+      2,
+      2
+    ],
+    "winner": "A",
+    "id": "74a37fd40d37f665"
+  },
+  {
+    "game": "take",
+    "target": 9,
+    "moves": [
+      2,
+      3,
+      3,
+      1
+    ],
+    "winner": "B",
+    "id": "d4739ed4597125f3"
+  },
+  {
+    "game": "take",
+    "target": 17,
+    "moves": [
+      1,
+      1,
+      1,
+      3,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2
+    ],
+    "winner": "B",
+    "id": "439c610098c978f9"
+  },
+  {
+    "game": "race",
+    "target": 22,
+    "moves": [
+      3,
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2
+    ],
+    "winner": "A",
+    "id": "0d2b549a94700ab5"
+  },
+  {
+    "game": "race",
+    "target": 11,
+    "moves": [
+      1,
+      3,
+      2,
+      3,
+      2
+    ],
+    "winner": "A",
+    "id": "b541e623a74e56b6"
+  },
+  {
+    "game": "take",
+    "target": 21,
+    "moves": [
+      2,
+      1,
+      3,
+      3,
+      2,
+      3,
+      1,
+      3,
+      3
+    ],
+    "winner": "B",
+    "id": "7c89d85fbafeb390"
+  },
+  {
+    "game": "race",
+    "target": 9,
+    "moves": [
+      3,
+      3,
+      2,
+      3
+    ],
+    "winner": "A",
+    "id": "c55f7bc9592026e2"
+  },
+  {
+    "game": "take",
+    "target": 16,
+    "moves": [
+      2,
+      2,
+      1,
+      3,
+      3,
+      2,
+      1,
+      2
+    ],
+    "winner": "B",
+    "id": "5d2af22c01e76b9d"
+  },
+  {
+    "game": "race",
+    "target": 22,
+    "moves": [
+      3,
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2
+    ],
+    "winner": "B",
+    "id": "e8ca87645c8ebd08"
+  },
+  {
+    "game": "race",
+    "target": 13,
+    "moves": [
+      2,
+      2,
+      3,
+      3,
+      1,
+      3
+    ],
+    "winner": "A",
+    "id": "a4c6d45b6cf8bf8b"
+  },
+  {
+    "game": "race",
+    "target": 10,
+    "moves": [
+      2,
+      2,
+      3,
+      1,
+      1,
+      3
+    ],
+    "winner": "B",
+    "id": "a8b6ba121ca45989"
+  },
+  {
+    "game": "take",
+    "target": 19,
+    "moves": [
+      2,
+      3,
+      3,
+      2,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1
+    ],
+    "winner": "B",
+    "id": "b06994437be4c6d8"
+  },
+  {
+    "game": "race",
+    "target": 18,
+    "moves": [
+      2,
+      3,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      3,
+      3
+    ],
+    "winner": "B",
+    "id": "062c3a27a75067ae"
+  },
+  {
+    "game": "race",
+    "target": 10,
+    "moves": [
+      2,
+      2,
+      3,
+      1,
+      1,
+      3
+    ],
+    "winner": "A",
+    "id": "bc94b32b5d2dce5b"
+  },
+  {
+    "game": "race",
+    "target": 16,
+    "moves": [
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      3,
+      1,
+      3,
+      1
+    ],
+    "winner": "B",
+    "id": "6e711e5e785c2677"
+  },
+  {
+    "game": "race",
+    "target": 16,
+    "moves": [
+      3,
+      2,
+      3,
+      1,
+      1,
+      1,
+      3,
+      3
+    ],
+    "winner": "A",
+    "id": "74c35a1b90afcfc6"
+  },
+  {
+    "game": "take",
+    "target": 20,
+    "moves": [
+      1,
+      3,
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      3,
+      1,
+      1
+    ],
+    "winner": "A",
+    "id": "36ece0c134d0d856"
+  },
+  {
+    "game": "take",
+    "target": 14,
+    "moves": [
+      2,
+      3,
+      1,
+      1,
+      2,
+      3,
+      2
+    ],
+    "winner": "B",
+    "id": "bc4b125ca52ccd3e"
+  },
+  {
+    "game": "take",
+    "target": 11,
+    "moves": [
+      1,
+      3,
+      3,
+      2,
+      2
+    ],
+    "winner": "B",
+    "id": "8a5e51d0e6793720"
+  },
+  {
+    "game": "race",
+    "target": 17,
+    "moves": [
+      3,
+      3,
+      2,
+      3,
+      1,
+      2,
+      3
+    ],
+    "winner": "A",
+    "id": "ace2ff4a34292ff3"
+  },
+  {
+    "game": "take",
+    "target": 15,
+    "moves": [
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      1,
+      3
+    ],
+    "winner": "B",
+    "id": "8d997be83eb43d7c"
+  },
+  {
+    "game": "take",
+    "target": 22,
+    "moves": [
+      2,
+      3,
+      3,
+      1,
+      2,
+      1,
+      1,
+      3,
+      2,
+      2,
+      2
+    ],
+    "winner": "B",
+    "id": "ba5f1ba5652ae682"
+  },
+  {
+    "game": "race",
+    "target": 11,
+    "moves": [
+      1,
+      3,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1
+    ],
+    "winner": "B",
+    "id": "55b2fe63e2405887"
+  },
+  {
+    "game": "take",
+    "target": 19,
+    "moves": [
+      2,
+      3,
+      1,
+      2,
+      3,
+      3,
+      1,
+      2,
+      1,
+      1
+    ],
+    "winner": "A",
+    "id": "25219850df3ea52b"
+  },
+  {
+    "game": "race",
+    "target": 19,
+    "moves": [
+      2,
+      1,
+      2,
+      3,
+      2,
+      1,
+      1,
+      2,
+      1,
+      3,
+      1
+    ],
+    "winner": "A",
+    "id": "ff644a07b1eb8eb4"
+  },
+  {
+    "game": "race",
+    "target": 9,
+    "moves": [
+      1,
+      1,
+      2,
+      3,
+      1,
+      2
+    ],
+    "winner": "A",
+    "id": "d5998b70c49762c1"
+  },
+  {
+    "game": "take",
+    "target": 22,
+    "moves": [
+      1,
+      2,
+      3,
+      2,
+      2,
+      3,
+      1,
+      2,
+      3,
+      2,
+      1
+    ],
+    "winner": "A",
+    "id": "35ed07d4c4de5bfa"
+  },
+  {
+    "game": "race",
+    "target": 18,
+    "moves": [
+      2,
+      3,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      3,
+      3
+    ],
+    "winner": "A",
+    "id": "9266799dc806d365"
+  },
+  {
+    "game": "race",
+    "target": 14,
+    "moves": [
+      3,
+      1,
+      3,
+      3,
+      2,
+      3
+    ],
+    "winner": "A",
+    "id": "644503b13ab696df"
+  },
+  {
+    "game": "take",
+    "target": 21,
+    "moves": [
+      2,
+      1,
+      2,
+      1,
+      1,
+      3,
+      2,
+      3,
+      1,
+      2,
+      3
+    ],
+    "winner": "A",
+    "id": "66ebd2be70235da8"
+  },
+  {
+    "game": "take",
+    "target": 9,
+    "moves": [
+      3,
+      1,
+      3,
+      1,
+      1
+    ],
+    "winner": "B",
+    "id": "9d2f463db6eb733c"
+  },
+  {
+    "game": "take",
+    "target": 11,
+    "moves": [
+      2,
+      3,
+      2,
+      1,
+      1,
+      2
+    ],
+    "winner": "B",
+    "id": "0e978777ccc3a8ed"
+  },
+  {
+    "game": "race",
+    "target": 20,
+    "moves": [
+      1,
+      2,
+      1,
+      1,
+      2,
+      3,
+      3,
+      1,
+      1,
+      3,
+      2
+    ],
+    "winner": "A",
+    "id": "a69f025170f313dd"
+  },
+  {
+    "game": "take",
+    "target": 17,
+    "moves": [
+      1,
+      2,
+      2,
+      1,
+      2,
+      3,
+      2,
+      3,
+      1
+    ],
+    "winner": "A",
+    "id": "4cf2cab1e8f5547a"
+  },
+  {
+    "game": "take",
+    "target": 21,
+    "moves": [
+      2,
+      2,
+      2,
+      3,
+      2,
+      1,
+      2,
+      3,
+      2,
+      1,
+      1
+    ],
+    "winner": "B",
+    "id": "75aad13c8144f0ce"
+  },
+  {
+    "game": "take",
+    "target": 11,
+    "moves": [
+      2,
+      3,
+      2,
+      1,
+      3
+    ],
+    "winner": "A",
+    "id": "e55882eb37e96e8d"
+  },
+  {
+    "game": "take",
+    "target": 11,
+    "moves": [
+      1,
+      3,
+      3,
+      2,
+      2
+    ],
+    "winner": "A",
+    "id": "a0eabb7cb2f0f478"
+  },
+  {
+    "game": "race",
+    "target": 20,
+    "moves": [
+      2,
+      1,
+      2,
+      1,
+      2,
+      3,
+      2,
+      2,
+      1,
+      1,
+      2,
+      3
+    ],
+    "winner": "B",
+    "id": "577bacaabfa48012"
+  },
+  {
+    "game": "take",
+    "target": 21,
+    "moves": [
+      1,
+      1,
+      3,
+      1,
+      3,
+      1,
+      1,
+      1,
+      2,
+      3,
+      3,
+      1
+    ],
+    "winner": "A",
+    "id": "b6a196e2ffd4ba68"
+  },
+  {
+    "game": "race",
+    "target": 11,
+    "moves": [
+      2,
+      3,
+      1,
+      3,
+      1,
+      2
+    ],
+    "winner": "B",
+    "id": "269f1b564e8c07fd"
+  },
+  {
+    "game": "take",
+    "target": 18,
+    "moves": [
+      3,
+      1,
+      3,
+      2,
+      1,
+      1,
+      2,
+      1,
+      3,
+      1
+    ],
+    "winner": "B",
+    "id": "0ffd268f49999ef5"
+  },
+  {
+    "game": "race",
+    "target": 17,
+    "moves": [
+      1,
+      2,
+      3,
+      1,
+      1,
+      1,
+      3,
+      2,
+      1,
+      1,
+      2
+    ],
+    "winner": "B",
+    "id": "be84e1526f729d6b"
+  },
+  {
+    "game": "take",
+    "target": 15,
+    "moves": [
+      3,
+      3,
+      2,
+      1,
+      3,
+      2,
+      1
+    ],
+    "winner": "B",
+    "id": "923812473ca8e138"
+  },
+  {
+    "game": "race",
+    "target": 12,
+    "moves": [
+      3,
+      3,
+      1,
+      2,
+      3
+    ],
+    "winner": "A",
+    "id": "f2467a171d1b60e3"
+  },
+  {
+    "game": "race",
+    "target": 22,
+    "moves": [
+      3,
+      1,
+      3,
+      2,
+      1,
+      2,
+      3,
+      1,
+      2,
+      3,
+      1
+    ],
+    "winner": "B",
+    "id": "fa865c998c3f2fe9"
+  },
+  {
+    "game": "race",
+    "target": 11,
+    "moves": [
+      2,
+      3,
+      1,
+      3,
+      1,
+      2
+    ],
+    "winner": "A",
+    "id": "bea22630216b4641"
+  },
+  {
+    "game": "race",
+    "target": 19,
+    "moves": [
+      1,
+      2,
+      2,
+      1,
+      1,
+      3,
+      1,
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "winner": "A",
+    "id": "5622d784a4cb8fb4"
+  },
+  {
+    "game": "race",
+    "target": 10,
+    "moves": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "winner": "B",
+    "id": "9437cee0e6bb229b"
+  },
+  {
+    "game": "race",
+    "target": 15,
+    "moves": [
+      3,
+      1,
+      2,
+      3,
+      1,
+      2,
+      1,
+      3
+    ],
+    "winner": "A",
+    "id": "33451c36a17c3ce1"
+  },
+  {
+    "game": "take",
+    "target": 13,
+    "moves": [
+      2,
+      3,
+      3,
+      1,
+      1,
+      2,
+      1
+    ],
+    "winner": "A",
+    "id": "82bf56c2bba5b2dd"
+  },
+  {
+    "game": "race",
+    "target": 9,
+    "moves": [
+      1,
+      2,
+      1,
+      2,
+      1,
+      2
+    ],
+    "winner": "B",
+    "id": "99e344f2d268f374"
+  },
+  {
+    "game": "race",
+    "target": 17,
+    "moves": [
+      3,
+      3,
+      2,
+      3,
+      1,
+      2,
+      3
+    ],
+    "winner": "B",
+    "id": "8c58ee749d8fd235"
+  },
+  {
+    "game": "race",
+    "target": 12,
+    "moves": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      2
+    ],
+    "winner": "B",
+    "id": "4d6d9a5ae340e7c7"
+  },
+  {
+    "game": "race",
+    "target": 9,
+    "moves": [
+      1,
+      2,
+      3,
+      1,
+      1,
+      3
+    ],
+    "winner": "A",
+    "id": "711a08dcf9df78e6"
+  },
+  {
+    "game": "race",
+    "target": 13,
+    "moves": [
+      2,
+      1,
+      2,
+      3,
+      2,
+      3
+    ],
+    "winner": "B",
+    "id": "d6200c402f3e7083"
+  },
+  {
+    "game": "take",
+    "target": 21,
+    "moves": [
+      2,
+      2,
+      2,
+      3,
+      2,
+      1,
+      2,
+      3,
+      2,
+      1,
+      1
+    ],
+    "winner": "A",
+    "id": "918f01b2171753c6"
+  },
+  {
+    "game": "race",
+    "target": 9,
+    "moves": [
+      1,
+      1,
+      2,
+      3,
+      1,
+      2
+    ],
+    "winner": "B",
+    "id": "3262b171b703736e"
+  },
+  {
+    "game": "race",
+    "target": 12,
+    "moves": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      2
+    ],
+    "winner": "A",
+    "id": "ba436009f33c44cf"
+  },
+  {
+    "game": "take",
+    "target": 10,
+    "moves": [
+      1,
+      3,
+      2,
+      1,
+      3
+    ],
+    "winner": "A",
+    "id": "cf5cc1500a83abe9"
+  },
+  {
+    "game": "race",
+    "target": 22,
+    "moves": [
+      3,
+      3,
+      2,
+      3,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      3
+    ],
+    "winner": "B",
+    "id": "9b9eb1c5eb0d2e2f"
+  },
+  {
+    "game": "race",
+    "target": 10,
+    "moves": [
+      2,
+      1,
+      1,
+      1,
+      3,
+      2
+    ],
+    "winner": "B",
+    "id": "69ed26f7cd2a0bc8"
+  },
+  {
+    "game": "race",
+    "target": 12,
+    "moves": [
+      3,
+      3,
+      1,
+      2,
+      3
+    ],
+    "winner": "B",
+    "id": "99892081b44367fa"
+  },
+  {
+    "game": "race",
+    "target": 12,
+    "moves": [
+      2,
+      2,
+      3,
+      1,
+      2,
+      1,
+      1
+    ],
+    "winner": "B",
+    "id": "5ef1a631f0984caa"
+  },
+  {
+    "game": "take",
+    "target": 18,
+    "moves": [
+      2,
+      3,
+      3,
+      3,
+      2,
+      2,
+      3
+    ],
+    "winner": "B",
+    "id": "c0d8b0174e352546"
+  },
+  {
+    "game": "race",
+    "target": 20,
+    "moves": [
+      1,
+      2,
+      2,
+      2,
+      1,
+      3,
+      1,
+      2,
+      3,
+      2,
+      2
+    ],
+    "winner": "B",
+    "id": "c2ac0e98688ab998"
+  },
+  {
+    "game": "race",
+    "target": 16,
+    "moves": [
+      3,
+      3,
+      1,
+      1,
+      2,
+      3,
+      3
+    ],
+    "winner": "B",
+    "id": "c7f99bcf097a170e"
+  },
+  {
+    "game": "take",
+    "target": 15,
+    "moves": [
+      3,
+      2,
+      1,
+      1,
+      3,
+      2,
+      3
+    ],
+    "winner": "B",
+    "id": "9f7255a2e998c6bc"
+  },
+  {
+    "game": "take",
+    "target": 21,
+    "moves": [
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      1,
+      3,
+      2
+    ],
+    "winner": "B",
+    "id": "e1a15637b4b741ff"
+  },
+  {
+    "game": "take",
+    "target": 9,
+    "moves": [
+      2,
+      1,
+      2,
+      2,
+      2
+    ],
+    "winner": "A",
+    "id": "dc2ec086ff61060e"
+  },
+  {
+    "game": "take",
+    "target": 16,
+    "moves": [
+      2,
+      2,
+      1,
+      3,
+      3,
+      2,
+      1,
+      2
+    ],
+    "winner": "A",
+    "id": "7fd1971048dfecf2"
+  },
+  {
+    "game": "race",
+    "target": 14,
+    "moves": [
+      2,
+      3,
+      3,
+      2,
+      3,
+      3
+    ],
+    "winner": "B",
+    "id": "ead2b70f2790eb26"
+  },
+  {
+    "game": "take",
+    "target": 12,
+    "moves": [
+      1,
+      2,
+      3,
+      2,
+      1,
+      2,
+      1
+    ],
+    "winner": "A",
+    "id": "c6b1420b28c6d7be"
+  },
+  {
+    "game": "race",
+    "target": 19,
+    "moves": [
+      2,
+      1,
+      2,
+      3,
+      2,
+      1,
+      1,
+      2,
+      1,
+      3,
+      1
+    ],
+    "winner": "B",
+    "id": "a30d57bd405c4553"
+  },
+  {
+    "game": "race",
+    "target": 20,
+    "moves": [
+      2,
+      1,
+      2,
+      2,
+      3,
+      1,
+      2,
+      3,
+      1,
+      1,
+      1,
+      2
+    ],
+    "winner": "A",
+    "id": "fbf1f9e0852a9b9a"
+  },
+  {
+    "game": "take",
+    "target": 12,
+    "moves": [
+      3,
+      1,
+      3,
+      2,
+      2,
+      1
+    ],
+    "winner": "A",
+    "id": "a0914905b89dbf84"
+  },
+  {
+    "game": "race",
+    "target": 16,
+    "moves": [
+      3,
+      2,
+      1,
+      1,
+      3,
+      2,
+      2,
+      2
+    ],
+    "winner": "B",
+    "id": "284254642a92399b"
+  },
+  {
+    "game": "race",
+    "target": 22,
+    "moves": [
+      3,
+      1,
+      3,
+      2,
+      1,
+      2,
+      3,
+      1,
+      2,
+      3,
+      1
+    ],
+    "winner": "A",
+    "id": "fd129596aca860ce"
+  },
+  {
+    "game": "race",
+    "target": 14,
+    "moves": [
+      1,
+      2,
+      3,
+      1,
+      3,
+      2,
+      2
+    ],
+    "winner": "A",
+    "id": "dc7c2a55f1645662"
+  },
+  {
+    "game": "race",
+    "target": 14,
+    "moves": [
+      2,
+      1,
+      2,
+      2,
+      3,
+      3,
+      3
+    ],
+    "winner": "A",
+    "id": "d3724080ec05a9b8"
+  },
+  {
+    "game": "take",
+    "target": 12,
+    "moves": [
+      1,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "winner": "B",
+    "id": "2da4ce65f1bb173d"
+  },
+  {
+    "game": "race",
+    "target": 17,
+    "moves": [
+      2,
+      2,
+      3,
+      3,
+      1,
+      2,
+      3,
+      3
+    ],
+    "winner": "A",
+    "id": "10d0ac2c36bc47f4"
+  },
+  {
+    "game": "race",
+    "target": 17,
+    "moves": [
+      1,
+      2,
+      3,
+      1,
+      1,
+      1,
+      3,
+      2,
+      1,
+      1,
+      2
+    ],
+    "winner": "A",
+    "id": "4336bd0dff401249"
+  },
+  {
+    "game": "race",
+    "target": 10,
+    "moves": [
+      2,
+      1,
+      1,
+      1,
+      3,
+      2
+    ],
+    "winner": "A",
+    "id": "d9bd751560dfac41"
+  },
+  {
+    "game": "take",
+    "target": 15,
+    "moves": [
+      3,
+      3,
+      2,
+      1,
+      1,
+      1,
+      3,
+      1
+    ],
+    "winner": "B",
+    "id": "8ce1ad4690db102f"
+  },
+  {
+    "game": "race",
+    "target": 20,
+    "moves": [
+      2,
+      1,
+      2,
+      1,
+      2,
+      3,
+      2,
+      2,
+      1,
+      1,
+      2,
+      3
+    ],
+    "winner": "A",
+    "id": "5c19cbdc75cc3e9d"
+  },
+  {
+    "game": "race",
+    "target": 22,
+    "moves": [
+      3,
+      1,
+      3,
+      3,
+      3,
+      1,
+      1,
+      2,
+      2,
+      1,
+      3
+    ],
+    "winner": "A",
+    "id": "21625b1c57d346f0"
+  },
+  {
+    "game": "take",
+    "target": 16,
+    "moves": [
+      3,
+      2,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "winner": "A",
+    "id": "3e06d4d3f1f0c33b"
+  },
+  {
+    "game": "race",
+    "target": 11,
+    "moves": [
+      1,
+      3,
+      2,
+      3,
+      2
+    ],
+    "winner": "B",
+    "id": "08dc214d4639108b"
+  },
+  {
+    "game": "take",
+    "target": 10,
+    "moves": [
+      1,
+      3,
+      2,
+      1,
+      3
+    ],
+    "winner": "B",
+    "id": "4e7d451f911801fc"
+  },
+  {
+    "game": "race",
+    "target": 13,
+    "moves": [
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3
+    ],
+    "winner": "B",
+    "id": "f6cef615b70a7308"
+  },
+  {
+    "game": "race",
+    "target": 20,
+    "moves": [
+      1,
+      2,
+      1,
+      1,
+      2,
+      3,
+      3,
+      1,
+      1,
+      3,
+      2
+    ],
+    "winner": "B",
+    "id": "61b6fc843687b7d5"
+  },
+  {
+    "game": "race",
+    "target": 17,
+    "moves": [
+      2,
+      2,
+      3,
+      3,
+      1,
+      2,
+      3,
+      3
+    ],
+    "winner": "B",
+    "id": "c8011d07da4b1cec"
+  },
+  {
+    "game": "take",
+    "target": 13,
+    "moves": [
+      3,
+      1,
+      2,
+      3,
+      3,
+      1
+    ],
+    "winner": "B",
+    "id": "d09ced8d1146da6b"
+  },
+  {
+    "game": "take",
+    "target": 16,
+    "moves": [
+      3,
+      2,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "winner": "B",
+    "id": "8ef8114aba58b6cd"
+  },
+  {
+    "game": "race",
+    "target": 13,
+    "moves": [
+      2,
+      3,
+      1,
+      2,
+      3,
+      2
+    ],
+    "winner": "B",
+    "id": "17b4729eb23e88d2"
+  },
+  {
+    "game": "take",
+    "target": 11,
+    "moves": [
+      2,
+      1,
+      2,
+      2,
+      1,
+      2,
+      1
+    ],
+    "winner": "B",
+    "id": "ad55b3b694e2c806"
+  },
+  {
+    "game": "take",
+    "target": 12,
+    "moves": [
+      2,
+      2,
+      2,
+      3,
+      1,
+      2
+    ],
+    "winner": "A",
+    "id": "f9bde8aca16d1fa8"
+  },
+  {
+    "game": "take",
+    "target": 9,
+    "moves": [
+      2,
+      1,
+      1,
+      1,
+      2,
+      2
+    ],
+    "winner": "B",
+    "id": "fbd7a88583a3041a"
+  },
+  {
+    "game": "take",
+    "target": 21,
+    "moves": [
+      2,
+      1,
+      2,
+      1,
+      1,
+      3,
+      2,
+      3,
+      1,
+      2,
+      3
+    ],
+    "winner": "B",
+    "id": "6db91d63c3da211e"
+  },
+  {
+    "game": "take",
+    "target": 12,
+    "moves": [
+      3,
+      1,
+      3,
+      2,
+      2,
+      1
+    ],
+    "winner": "B",
+    "id": "07139a10652b7993"
+  },
+  {
+    "game": "race",
+    "target": 9,
+    "moves": [
+      1,
+      3,
+      1,
+      1,
+      2,
+      3
+    ],
+    "winner": "B",
+    "id": "7a3db3b7de114d8d"
+  },
+  {
+    "game": "take",
+    "target": 12,
+    "moves": [
+      1,
+      2,
+      3,
+      2,
+      1,
+      2,
+      1
+    ],
+    "winner": "B",
+    "id": "cdee057d4adfc563"
+  },
+  {
+    "game": "take",
+    "target": 22,
+    "moves": [
+      2,
+      3,
+      1,
+      1,
+      1,
+      1,
+      3,
+      2,
+      3,
+      3,
+      1,
+      1
+    ],
+    "winner": "B",
+    "id": "2805068757d2c090"
+  },
+  {
+    "game": "race",
+    "target": 11,
+    "moves": [
+      1,
+      3,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1
+    ],
+    "winner": "A",
+    "id": "74d9abe4786cd385"
+  },
+  {
+    "game": "take",
+    "target": 12,
+    "moves": [
+      2,
+      3,
+      1,
+      1,
+      3,
+      2
+    ],
+    "winner": "B",
+    "id": "039186be1afbc8ae"
+  },
+  {
+    "game": "race",
+    "target": 14,
+    "moves": [
+      2,
+      3,
+      3,
+      2,
+      3,
+      3
+    ],
+    "winner": "A",
+    "id": "704656e6df5397d0"
+  },
+  {
+    "game": "race",
+    "target": 22,
+    "moves": [
+      3,
+      1,
+      3,
+      2,
+      1,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2
+    ],
+    "winner": "A",
+    "id": "bc86cf5bae57f8b0"
+  },
+  {
+    "game": "take",
+    "target": 21,
+    "moves": [
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      1,
+      3,
+      2
+    ],
+    "winner": "A",
+    "id": "2c8cc5a3eeb49d1d"
+  },
+  {
+    "game": "take",
+    "target": 15,
+    "moves": [
+      3,
+      3,
+      2,
+      1,
+      1,
+      1,
+      3,
+      1
+    ],
+    "winner": "A",
+    "id": "a11170d894d5e01d"
+  },
+  {
+    "game": "race",
+    "target": 15,
+    "moves": [
+      3,
+      1,
+      2,
+      3,
+      1,
+      2,
+      1,
+      3
+    ],
+    "winner": "B",
+    "id": "def0961147d41e1f"
+  },
+  {
+    "game": "take",
+    "target": 22,
+    "moves": [
+      1,
+      2,
+      3,
+      2,
+      2,
+      3,
+      1,
+      2,
+      3,
+      2,
+      1
+    ],
+    "winner": "B",
+    "id": "f90cbb8cf0ac2e74"
+  },
+  {
+    "game": "race",
+    "target": 19,
+    "moves": [
+      1,
+      2,
+      2,
+      1,
+      1,
+      3,
+      1,
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "winner": "B",
+    "id": "7151f5f5a80d3f0d"
+  },
+  {
+    "game": "take",
+    "target": 22,
+    "moves": [
+      2,
+      1,
+      3,
+      2,
+      1,
+      3,
+      2,
+      1,
+      3,
+      2,
+      2
+    ],
+    "winner": "B",
+    "id": "ee5db4dee2ea2fff"
+  },
+  {
+    "game": "take",
+    "target": 15,
+    "moves": [
+      1,
+      2,
+      3,
+      1,
+      3,
+      3,
+      2
+    ],
+    "winner": "A",
+    "id": "ddbf2c8b85571aed"
+  },
+  {
+    "game": "race",
+    "target": 22,
+    "moves": [
+      3,
+      3,
+      2,
+      3,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      3
+    ],
+    "winner": "A",
+    "id": "390f8e2a55a0fd54"
+  },
+  {
+    "game": "race",
+    "target": 14,
+    "moves": [
+      2,
+      1,
+      2,
+      2,
+      3,
+      3,
+      3
+    ],
+    "winner": "B",
+    "id": "840aecebbc14fee1"
+  },
+  {
+    "game": "take",
+    "target": 15,
+    "moves": [
+      3,
+      2,
+      1,
+      1,
+      3,
+      2,
+      3
+    ],
+    "winner": "A",
+    "id": "f212cf5274fa369b"
+  },
+  {
+    "game": "race",
+    "target": 21,
+    "moves": [
+      3,
+      1,
+      3,
+      3,
+      3,
+      1,
+      1,
+      1,
+      1,
+      2,
+      3
+    ],
+    "winner": "B",
+    "id": "0210c6e8d818ad17"
+  },
+  {
+    "game": "take",
+    "target": 14,
+    "moves": [
+      2,
+      3,
+      1,
+      1,
+      2,
+      3,
+      2
+    ],
+    "winner": "A",
+    "id": "556078b6ac54136e"
+  },
+  {
+    "game": "take",
+    "target": 11,
+    "moves": [
+      2,
+      3,
+      2,
+      1,
+      3
+    ],
+    "winner": "B",
+    "id": "b219c1012aa73d99"
+  },
+  {
+    "game": "race",
+    "target": 13,
+    "moves": [
+      2,
+      3,
+      1,
+      2,
+      3,
+      2
+    ],
+    "winner": "A",
+    "id": "4300ac606e4c1c8a"
+  },
+  {
+    "game": "take",
+    "target": 21,
+    "moves": [
+      2,
+      1,
+      3,
+      3,
+      2,
+      3,
+      1,
+      3,
+      3
+    ],
+    "winner": "A",
+    "id": "335717182e9002ab"
+  },
+  {
+    "game": "race",
+    "target": 9,
+    "moves": [
+      1,
+      2,
+      1,
+      2,
+      1,
+      2
+    ],
+    "winner": "A",
+    "id": "6684e2a8e450656a"
+  },
+  {
+    "game": "take",
+    "target": 9,
+    "moves": [
+      2,
+      3,
+      3,
+      1
+    ],
+    "winner": "A",
+    "id": "f09ad69dd53b2597"
+  },
+  {
+    "game": "take",
+    "target": 9,
+    "moves": [
+      2,
+      1,
+      2,
+      2,
+      2
+    ],
+    "winner": "B",
+    "id": "6a09bb7979ee6f8a"
+  },
+  {
+    "game": "race",
+    "target": 16,
+    "moves": [
+      2,
+      2,
+      1,
+      3,
+      2,
+      1,
+      2,
+      2,
+      3
+    ],
+    "winner": "A",
+    "id": "3c4464bcfc839a94"
+  },
+  {
+    "game": "take",
+    "target": 22,
+    "moves": [
+      2,
+      3,
+      3,
+      1,
+      2,
+      1,
+      1,
+      3,
+      2,
+      2,
+      2
+    ],
+    "winner": "A",
+    "id": "b51afcaa0b887e32"
+  },
+  {
+    "game": "race",
+    "target": 12,
+    "moves": [
+      2,
+      2,
+      3,
+      1,
+      2,
+      1,
+      1
+    ],
+    "winner": "A",
+    "id": "bcbd8343cbf7f9ba"
+  },
+  {
+    "game": "take",
+    "target": 10,
+    "moves": [
+      1,
+      1,
+      3,
+      3,
+      1,
+      1
+    ],
+    "winner": "A",
+    "id": "f99df0fbff0139a6"
+  },
+  {
+    "game": "take",
+    "target": 16,
+    "moves": [
+      2,
+      3,
+      3,
+      2,
+      3,
+      3
+    ],
+    "winner": "B",
+    "id": "20baa738dbce5608"
+  },
+  {
+    "game": "take",
+    "target": 22,
+    "moves": [
+      3,
+      3,
+      3,
+      1,
+      3,
+      1,
+      3,
+      1,
+      2,
+      1,
+      1
+    ],
+    "winner": "B",
+    "id": "37177b54247b4d52"
+  },
+  {
+    "game": "take",
+    "target": 22,
+    "moves": [
+      2,
+      3,
+      1,
+      1,
+      1,
+      2,
+      3,
+      3,
+      2,
+      1,
+      2,
+      1
+    ],
+    "winner": "A",
+    "id": "d82926b10d777649"
+  },
+  {
+    "game": "race",
+    "target": 14,
+    "moves": [
+      3,
+      3,
+      2,
+      3,
+      3
+    ],
+    "winner": "A",
+    "id": "467f59a3e0fe34f5"
+  },
+  {
+    "game": "take",
+    "target": 11,
+    "moves": [
+      2,
+      3,
+      2,
+      1,
+      1,
+      2
+    ],
+    "winner": "A",
+    "id": "4e7c86bed2cf6685"
+  },
+  {
+    "game": "take",
+    "target": 10,
+    "moves": [
+      1,
+      1,
+      3,
+      3,
+      1,
+      1
+    ],
+    "winner": "B",
+    "id": "e8e6a7b130955cab"
+  },
+  {
+    "game": "race",
+    "target": 16,
+    "moves": [
+      3,
+      3,
+      1,
+      1,
+      2,
+      3,
+      3
+    ],
+    "winner": "A",
+    "id": "9cb27fdde4383ae1"
+  },
+  {
+    "game": "race",
+    "target": 9,
+    "moves": [
+      3,
+      3,
+      2,
+      3
+    ],
+    "winner": "B",
+    "id": "0bfb05ea564e1a55"
+  },
+  {
+    "game": "race",
+    "target": 19,
+    "moves": [
+      2,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3
+    ],
+    "winner": "B",
+    "id": "bda24eb0331fbd28"
+  },
+  {
+    "game": "take",
+    "target": 15,
+    "moves": [
+      3,
+      3,
+      2,
+      1,
+      3,
+      2,
+      1
+    ],
+    "winner": "A",
+    "id": "34105fe66f25682c"
+  },
+  {
+    "game": "take",
+    "target": 11,
+    "moves": [
+      1,
+      1,
+      3,
+      3,
+      2,
+      1
+    ],
+    "winner": "B",
+    "id": "7a4095dd469e0d7a"
+  },
+  {
+    "game": "race",
+    "target": 14,
+    "moves": [
+      3,
+      3,
+      2,
+      3,
+      3
+    ],
+    "winner": "B",
+    "id": "c0bfc925b1859779"
+  },
+  {
+    "game": "take",
+    "target": 16,
+    "moves": [
+      2,
+      3,
+      3,
+      2,
+      3,
+      3
+    ],
+    "winner": "A",
+    "id": "6d424af9b82bebf5"
+  },
+  {
+    "game": "race",
+    "target": 13,
+    "moves": [
+      2,
+      2,
+      3,
+      3,
+      1,
+      3
+    ],
+    "winner": "B",
+    "id": "dd8d39c5a6482db6"
+  },
+  {
+    "game": "race",
+    "target": 10,
+    "moves": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "winner": "A",
+    "id": "2083097f17d46a41"
+  },
+  {
+    "game": "race",
+    "target": 21,
+    "moves": [
+      3,
+      1,
+      3,
+      3,
+      3,
+      1,
+      1,
+      1,
+      1,
+      2,
+      3
+    ],
+    "winner": "A",
+    "id": "322057a0c65089fe"
+  },
+  {
+    "game": "take",
+    "target": 15,
+    "moves": [
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      1,
+      3
+    ],
+    "winner": "A",
+    "id": "42146f85e8753efb"
+  }
+]

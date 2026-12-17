@@ -2,3 +2,5 @@ __pycache__/
 docs/records/
 docs/catalog.json
 docs/findings.sqlite
+verifiers/pilot/predictions.json
+verifiers/pilot/predictions.tmp
