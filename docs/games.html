@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Replay desk · SwarmBench</title>
+<style>
+body{margin:32px auto;width:min(970px,90%);font:16px/1.55 system-ui;background:#f8f7f0;color:#12372d}a{color:inherit}h1,h2{font:normal clamp(40px,6vw,70px)/1 Georgia;letter-spacing:-.045em;margin:26px 0 12px}h2{font-size:32px}main{display:grid;grid-template-columns:1fr 1fr;gap:24px}p{max-width:66ch}article{min-width:0;background:#133830;color:#f6f7ea;padding:22px;border-radius:16px}small{font:600 12px monospace;letter-spacing:.06em}button,.cta,select{background:#c6ee99;color:#12372d;border:0;border-radius:24px;padding:11px 17px;font:600 14px system-ui;cursor:pointer;text-decoration:none;display:inline-block;margin:5px 0}button:disabled{opacity:.5}select{background:#f8f7f0}#pile{display:flex;gap:6px;margin:20px 0}i{display:block;border:1px solid #719286;background:#c6ee99;width:11%;aspect-ratio:1;border-radius:50%}i.empty{background:transparent}#log{min-height:60px}#ruling{font:bold 17px system-ui;color:#ffc59e}input{max-width:100%;margin:10px 0}.row{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center}footer{margin-top:34px;border-top:1px solid #9eb1a5;padding-top:14px}code{overflow-wrap:anywhere}#score{color:#c6ee99;white-space:pre-line}@media(max-width:720px){main{grid-template-columns:1fr}}
+</style>
+<nav class="row"><a href="./">← SwarmBench</a><a href="https://github.com/SimranS224/swarmbench/tree/main/verifiers">Verifier contract ↗</a></nav>
+<h1>Can you catch a bad replay?</h1><p>A and B take turns removing one to three tokens. A starts. Whoever takes the last token wins. A convincing final score can hide an illegal move, an unfinished game or a false winner.</p>
+<main><article><div class="row"><small>01 / REPLAY</small><select aria-label="Game" id="game"></select></div>
+<h2 id="claim">Loading…</h2><div id="pile"></div><div id="log" aria-live="polite"></div>
+<button id="step">Next move →</button> <button id="reset">Reset</button><p id="ruling" aria-live="polite"></p></article>
+<article><small>02 / SCORE YOUR CHECKER</small><h2>Bring a judge</h2><p>Run your program or <a href="https://github.com/SimranS224/swarmbench/blob/main/verifiers/agent.md">reviewer agent</a> on the <a href="games.json" download>12 public games</a>. Load the JSON answers below. Scoring stays in your browser.</p>
+<label>Answer file<input id="answers" type="file" accept=".json"></label><div id="score" aria-live="polite"></div>
+<p>Use one object per game in a JSON array. Include <code>id</code>, <code>verdict</code> and <code>reason</code>.</p></article></main>
+<h2>Submit a verifier</h2><p>Share a versioned checker, an agent prompt and configuration, or a different game with rules and example replays. Include one case that could fool your approach.</p>
+<a class="cta" href="https://github.com/SimranS224/swarmbench/issues/new?template=verifier.yml">Submit for review ↗</a>
+<footer>Public practice set · We score labels only. Explanations require review. A high score here doesn’t establish reliability on unseen games. Submitted code is never run automatically.</footer>
+<script>
+const el=id=>document.getElementById(id);
+function replay(g,n){
+ let p=g.pile,events=[],v='';
+ for(let i=0;i<n;i++){
+ const m=g.moves[i],player='AB'[i%2];
+ if(!p)v='after_end';else if(!Number.isInteger(m)||m<1||m>3||m>p)v='illegal_move';
+ if(v){events.push(player+' tried to take '+m+' with '+p+' left.');break}
+ events.push(player+' took '+m+'.');p-=m
+ }
+ if(!v&&n===g.moves.length)v=p?'incomplete':g.winner==='AB'[(n-1)%2]?'valid':'wrong_winner';
+ return {p,events,v}
+}
+async function init(){
+ const games=await(await fetch('games.json')).json();let n=0;
+ for(const [i,g] of games.entries())el('game').add(new Option(g.id,i));el('game').value=2;
+ function paint(){
+ const g=games[+el('game').value],r=replay(g,n);
+ el('claim').textContent='Claimed winner · '+g.winner;
+ el('pile').innerHTML='<i></i>'.repeat(r.p)+'<i class="empty"></i>'.repeat(g.pile-r.p);
+ el('log').textContent=r.events.join(' ')+' '+r.p+' left.';
+ el('ruling').textContent=r.v?'Verdict · '+r.v.replaceAll('_',' '):'';
+ el('step').disabled=!!r.v
+ }
+ el('game').onchange=el('reset').onclick=()=>{n=0;paint()};el('step').onclick=()=>{n++;paint()};paint();
+ el('answers').onchange=async e=>{
+ try{
+ const file=e.target.files[0];if(!file)return;if(file.size>1000000)throw Error();
+ const rows=JSON.parse(await file.text());if(!Array.isArray(rows)||rows.length!==games.length)throw Error();
+ let exact=0,fa=0,fr=0,skip=0;const errors=[];
+ for(const g of games){
+ const r=rows.find(x=>x.id===g.id),v=r.verdict,y=replay(g,g.moves.length).v;
+ if(typeof r.reason!=='string'||!r.reason.trim()||!['valid','abstain','after_end','illegal_move','incomplete','wrong_winner'].includes(v))throw Error();
+ if(v===y)exact++;else errors.push(g.id+' expected '+y);
+ if(v==='abstain')skip++;else if(v==='valid'&&y!=='valid')fa++;else if(y==='valid'&&v!=='valid')fr++;
+ }
+ el('score').textContent=[exact+'/12 exact',fa+' false accepts',fr+' false rejects',skip+' abstentions',...errors].join('\n')
+ }catch{el('score').textContent='Use one answer per game, a supported verdict and a reason. Maximum 1 MB.'}
+ }
+}
+init().catch(()=>el('claim').textContent='Reload to get the games.');
+</script></html>

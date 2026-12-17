@@ -1,0 +1,35 @@
+name: Submit a verifier, judge agent or game
+description: Share a reproducible checker or game verification task.
+title: "[Verifier] "
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Contribution
+      options:
+        - Deterministic verifier
+        - Reviewer agent
+        - Game or environment
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Task, rules and decision criteria
+      description: Include a valid trace and a challenging counterexample.
+    validations:
+      required: true
+  - type: textarea
+    id: implementation
+    attributes:
+      label: Public source, pinned version, license and replay instructions
+      description: For an agent include prompt, model revision, tools and budget. Never include keys.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Verdict file, errors, runtime and cost
+      description: Include a public link to your results and describe where this can fail.
+    validations:
+      required: true

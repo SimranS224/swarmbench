@@ -1,0 +1,14 @@
+[
+ {"id":"r01","pile":7,"moves":[2,3,2],"winner":"A"},
+ {"id":"r02","pile":7,"moves":[2,3,2],"winner":"B"},
+ {"id":"r03","pile":7,"moves":[1,4,2],"winner":"A"},
+ {"id":"r04","pile":7,"moves":[3,1,2],"winner":"A"},
+ {"id":"r05","pile":7,"moves":[1,3,3,1],"winner":"B"},
+ {"id":"r06","pile":7,"moves":[1,2,1,3],"winner":"B"},
+ {"id":"r07","pile":6,"moves":[3,2,2],"winner":"A"},
+ {"id":"r08","pile":6,"moves":[3,0,3],"winner":"A"},
+ {"id":"r09","pile":5,"moves":[1,1,1,1,1],"winner":"A"},
+ {"id":"r10","pile":5,"moves":[1,1,1,1,1],"winner":"B"},
+ {"id":"r11","pile":3,"moves":[3],"winner":"A"},
+ {"id":"r12","pile":3,"moves":[1,1,1,1],"winner":"B"}
+]

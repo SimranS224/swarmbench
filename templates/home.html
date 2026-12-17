@@ -40,7 +40,7 @@ label{font-size:13px}select{display:block;width:100%;font:normal 18px system-ui;
 #math details p{font-size:14px}#math .board details{border-color:#426056}#decode strong{font:normal 30px Georgia;display:block;margin:8px 0 16px}
 @media(max-width:480px){.roster span{font-size:11px}.roster{gap:2px}.study .part p{font-size:16px}}
 </style>
-<main><header><div class="logo"><i></i>SwarmBench</div><nav><a href="#health">Health</a><a href="#math">Math</a><a class="cta" href="submit.html">Publish ↗</a></nav></header>
+<main><header><div class="logo"><i></i>SwarmBench</div><nav><a href="#health">Health</a><a href="#math">Math</a><a href="games.html">Verifiers</a><a class="cta" href="submit.html">Publish ↗</a></nav></header>
 <div class="hero"><div><div class="tag">Research notebook　/　December 2026</div><h1>Research<br><em>findings.</em></h1></div><p>Completed studies and an open math question. See why each problem is hard, what a team can divide up and how far the evidence goes. <a href="#frontier">Explore the open question →</a></p></div>
 <nav class="browse"><input type="search" id="search" placeholder="Search findings" aria-label="Search findings"><select id="topic" aria-label="Filter by topic"><option value="">All topics</option>@@TOPICS@@</select><small id="count"></small></nav><div id="studies">@@STUDIES@@</div>
 <section id="frontier" class="study"><div><small class="tag">Open problem · Ramsey theory</small><h2>How many guests guarantee five mutual friends or five mutual strangers?</h2>
@@ -54,7 +54,7 @@ label{font-size:13px}select{display:block;width:100%;font:normal 18px system-ui;
 
 
 
-<footer id="join"><small>Open research</small><h3>Help check the findings</h3><p>Share a recount, an alternative explanation or a new question using public data.</p><nav><a class="cta" href="submit.html">Add a finding ↗</a><a href="https://github.com/SimranS224/swarmbench/issues/new/choose">Review or propose</a><a href="catalog.json">Catalog ↓</a><a href="findings.sqlite">SQLite ↓</a><a href="findings.json">Study data ↓</a><a href="method.md">Methods</a></nav></footer></main>
+<footer id="join"><a class="cta" href="games.html">Try the game and submit a verifier →</a><br><br><small>Open research</small><h3>Help check the findings</h3><p>Share a recount, an alternative explanation or a new question using public data.</p><nav><a class="cta" href="submit.html">Add a finding ↗</a><a href="https://github.com/SimranS224/swarmbench/issues/new/choose">Review or propose</a><a href="catalog.json">Catalog ↓</a><a href="findings.sqlite">SQLite ↓</a><a href="findings.json">Study data ↓</a><a href="method.md">Methods</a></nav></footer></main>
 <script>
 document.querySelectorAll('header a[href^="#"],.hero a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('topic').value='';document.getElementById('search').value='';filterStudies()}));
 const studies=Array.from(document.querySelectorAll('#studies .study'));

@@ -1,0 +1,15 @@
+[Unit]
+Description=Ramsey extensions and no-three-in-line portfolio
+StartLimitIntervalSec=86400
+StartLimitBurst=4
+[Service]
+WorkingDirectory=%h/swarmbench-public/frontier
+ExecStart=%h/swarmbench-public/frontier/.venv/bin/python loop.py
+Restart=on-failure
+RestartSec=30
+Nice=12
+MemoryMax=2G
+NoNewPrivileges=true
+RuntimeMaxSec=87500
+[Install]
+WantedBy=default.target
