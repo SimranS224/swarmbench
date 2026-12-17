@@ -1,8 +1,8 @@
 {
   "id": "health",
-  "title": "Which genetic records get left out?",
+  "title": "Which cases disappear from a medical AI scorecard?",
   "category": "Health data",
-  "summary": "We followed 35,061 ClinVar records where three submissions disagreed. When two leaned benign, the disagreement was more likely to clear by July than when two were uncertain.",
+  "summary": "Suppose you judge an AI only on genetic records where experts eventually stopped disagreeing. Would those records represent all the cases it originally faced?",
   "published": "2026-12-17",
   "position": 1,
   "data": {
@@ -30,5 +30,9 @@
         "uncertain": 8
       }
     }
-  }
+  },
+  "challenge": "The unresolved cases vanish from that scorecard. To see what gets lost, we had to start with everyone’s January disagreements, then track the same records into July.",
+  "approach": "We tracked 35,061 records with three conflicting submissions. We compared cases where two leaned benign with cases where two were uncertain, then repeated the count on different records a year later.",
+  "swarm": "One worker can follow each year while a second independently recounts the records. Here, two programs checked the counts. We did not measure any speed advantage from agents.",
+  "result": "In 2026, the benign-leaning group was about a third of the starting cases but almost four fifths of those that cleared. The same pattern appeared in 2025. We measured changes in labels, not patients’ health."
 }

@@ -34,36 +34,55 @@ label{font-size:13px}select{display:block;width:100%;font:normal 18px system-ui;
  
 .browse{justify-content:start;gap:12px;margin-bottom:25px}.browse input,.browse select{font:inherit;border:1px solid #a4b6a7;border-radius:10px;background:white;padding:11px;width:auto;min-width:0}.browse input{flex:1}.study[hidden]{display:none}.study{content-visibility:auto;contain-intrinsic-size:auto 480px}.study>*{min-width:0;overflow-wrap:anywhere}.study svg{display:block;width:100%;height:auto}.study .more{font-size:13px}.study .tagline{font-size:clamp(28px,4vw,46px)}.browse select{max-width:50%}.study .chart{padding:14px 0;border-top:1px solid #426056}.study .chart:first-child{border:0}.study a{overflow-wrap:anywhere}
 @media(max-width:480px){.logo{font-size:17px}header nav{font-size:12px}.browse small{width:100%}.hero h1{font-size:44px}.study{gap:12px}}
+ 
+.study .part p{margin:2px 0 13px;font-size:15px;line-height:1.45}.part small{color:#366853}.part:last-of-type{border-left:3px solid #297b54;padding-left:14px;margin:18px 0}.part:last-of-type p{font-weight:550}
+.roster{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:6px 0 20px}.roster span{text-align:center;font-size:13px;padding:12px 0;background:#30524b;border-radius:6px}.roster .out{color:#ffd2b6;background:#6c483f;text-decoration:line-through}.roster .in{color:#153d2f;background:#c4ef94}
+#math details p{font-size:14px}#math .board details{border-color:#426056}#decode strong{font:normal 30px Georgia;display:block;margin:8px 0 16px}
+@media(max-width:480px){.roster span{font-size:11px}.roster{gap:2px}.study .part p{font-size:16px}}
 </style>
 <main><header><div class="logo"><i></i>SwarmBench</div><nav><a href="#health">Health</a><a href="#math">Math</a><a class="cta" href="submit.html">Publish ↗</a></nav></header>
-<div class="hero"><div><div class="tag">Research notebook　/　December 2026</div><h1>Research<br><em>findings.</em></h1></div><p>Explore how we catch errors in health data, check scientific figures and measure whether AI decisions hold up. Select a study to see the evidence.</p></div>
+<div class="hero"><div><div class="tag">Research notebook　/　December 2026</div><h1>Research<br><em>findings.</em></h1></div><p>Completed studies and an open math question. See why each problem is hard, what a team can divide up and how far the evidence goes. <a href="#frontier">Explore the open question →</a></p></div>
 <nav class="browse"><input type="search" id="search" placeholder="Search findings" aria-label="Search findings"><select id="topic" aria-label="Filter by topic"><option value="">All topics</option>@@TOPICS@@</select><small id="count"></small></nav><div id="studies">@@STUDIES@@</div>
+<section id="frontier" class="study"><div><small class="tag">Open problem · Ramsey theory</small><h2>How many guests guarantee five mutual friends or five mutual strangers?</h2>
+<p>Suppose every pair at a party either knows each other or has never met. Can a host invite 43 people and still avoid both kinds of group?</p>
+<div class="part"><small>Why it’s hard</small><p>For just one new guest, 42 yes-or-no introductions give nearly 4.4 trillion possible choices.</p></div>
+<div class="part"><small>How we tackled it</small><p>We took 328 published examples of friendship networks with 42 guests. Once an introduction would complete a forbidden group of five, we ruled out every plan containing that mistake. We checked the answer again with a separate logic solver.</p></div>
+<div class="part"><small>Why a swarm can help</small><p>Every starting arrangement can be checked separately. We ran two programs, one locally and one on exe.dev. Distributed workers could split a larger collection.</p></div>
+<div class="part"><small>What we found</small><p>None of the 328 examples could admit a 43rd guest without changing existing relationships. Other starting arrangements might work. This check reproduces a limited result and leaves the published bounds intact.</p></div>
+<a href="https://github.com/SimranS224/swarmbench/tree/main/research">Reproduce the check ↗</a></div>
+<div class="board"><small>R(5,5) · Published bounds</small><h3>Somewhere from 43 to 46</h3><p>42 guests can avoid both groups. By 46, one must appear. The first guaranteed number is still unknown.</p><div style="display:flex;gap:5px;text-align:center;margin:24px 0"><span style="flex:1;border-radius:8px;padding:20px 0;background:#ffac8b;color:#11372d;font-size:20px">42</span><span style="flex:1;border-radius:8px;padding:20px 0;background:#dddcd0;color:#11372d;font-size:20px">43</span><span style="flex:1;border-radius:8px;padding:20px 0;background:#dddcd0;color:#11372d;font-size:20px">44</span><span style="flex:1;border-radius:8px;padding:20px 0;background:#dddcd0;color:#11372d;font-size:20px">45</span><span style="flex:1;border-radius:8px;padding:20px 0;background:#c3ee94;color:#11372d;font-size:20px">46</span></div><a href="https://www.ramseygraphs.org/cell/5/5">Source and known bounds ↗</a></div></section>
 
 
 
 <footer id="join"><small>Open research</small><h3>Help check the findings</h3><p>Share a recount, an alternative explanation or a new question using public data.</p><nav><a class="cta" href="submit.html">Add a finding ↗</a><a href="https://github.com/SimranS224/swarmbench/issues/new/choose">Review or propose</a><a href="catalog.json">Catalog ↓</a><a href="findings.sqlite">SQLite ↓</a><a href="findings.json">Study data ↓</a><a href="method.md">Methods</a></nav></footer></main>
 <script>
+document.querySelectorAll('header a[href^="#"],.hero a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('topic').value='';document.getElementById('search').value='';filterStudies()}));
 const studies=Array.from(document.querySelectorAll('#studies .study'));
 function filterStudies(){
  const q=document.getElementById('search').value.toLowerCase().trim(),topic=document.getElementById('topic').value;
  for(const s of studies)s.hidden=(topic&&s.dataset.topic!==topic)||!s.dataset.search.includes(q);
+ document.getElementById('frontier').hidden=!!(q||topic);
  document.getElementById('count').textContent=studies.filter(s=>!s.hidden).length+' of '+studies.length+' studies';
 }
 document.getElementById('search').oninput=filterStudies;
 document.getElementById('topic').onchange=filterStudies;
 filterStudies();
 const $=id=>document.getElementById(id),labels=[0,1,8,24,37,41,59,107,119,128,134,139,153,181],lookup=new Map();
+const names=['Ari','Bea','Cal','Dee','Eli','Flo','Gus','Hal','Ivy','Jay','Kit','Lou','Mia','Noa'];
 for(const [i,a] of labels.entries()){
- for(const id of ['lost','extra'])$(id).add(new Option(i+1,i));
- labels.forEach((b,j)=>{if(i!==j)lookup.set((b-a+183)%183,[i+1,j+1])})
+ $(i<7?'lost':'extra').add(new Option(names[i],i));
+ labels.forEach((b,j)=>{if(i!==j)lookup.set((b-a+183)%183,[i,j])})
 }
 function swap(){
- const a=labels[$('lost').value],b=labels[$('extra').value],d=(b-a+183)%183;
- $('equation').textContent='Count change = 0 · Checksum change = ('+b+' − '+a+') mod 183 = '+d;
- const result=lookup.get(d);
- $('decode').innerHTML=result?'<small>Decoded from '+d+'</small><strong class="tagline">Slot '+result[0]+' → '+result[1]+'</strong>':'Same slot. Pick two different slots.'
+ const x=+$('lost').value,y=+$('extra').value,a=labels[x],b=labels[y],d=(b-a+183)%183;
+ const [missing,added]=lookup.get(d);
+ const list=names.slice(0,7);
+ $('before').innerHTML=list.map((v,i)=>'<span class="'+(i===x?'out':'')+'">'+v+'</span>').join('');
+ $('after').innerHTML=list.map((v,i)=>'<span class="'+(i===x?'in':'')+'">'+(i===x?names[y]:v)+'</span>').join('');
+ $('equation').textContent=names[x]+' has label '+a+' and '+names[y]+' has label '+b+'. The check number changes by ('+b+' − '+a+') mod 183 = '+d+'. Only this pair gives that change.';
+ $('decode').innerHTML='<small>Both lists have 7 names · change detected</small><strong>'+names[missing]+' is missing. '+names[added]+' took their seat.</strong>';
 }
-$('lost').value=5;$('extra').value=0;$('lost').onchange=$('extra').onchange=swap;swap();
+$('lost').value=3;$('extra').value=12;$('lost').onchange=$('extra').onchange=swap;swap();
 async function start(){
  const data=await (await fetch('findings.json')).json();
  function show(year){

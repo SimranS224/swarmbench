@@ -1,8 +1,8 @@
 {
   "id": "order",
-  "title": "Does the order of the choices matter?",
+  "title": "Would an AI choose differently if we shuffled the menu?",
   "category": "AI evaluation",
-  "summary": "We shuffled simulation files without changing the evidence. A small model changed its choice in 35 of 36 comparisons. Six strategies shared the same six figures.",
+  "summary": "An AI had to choose which file would recreate a published chart. We kept the evidence the same and moved the files around.",
   "published": "2026-12-17",
   "position": 4,
   "data": {
@@ -1043,5 +1043,9 @@
         }
       ]
     }
-  }
+  },
+  "challenge": "A model that picks the first option can look clever when the correct answer happens to come first. A single score hides that shortcut.",
+  "approach": "For each of six figures, we tried every order with six ways of asking the question. We compared the filenames the model chose, even when two choices were both wrong.",
+  "swarm": "Each ordering can run independently, then a reviewer can compare the choices. This pilot ran 96 calls on one local model.",
+  "result": "The chosen file changed in 35 of 36 comparisons. Only four figures had a correct option. This tells us about one small model on six examples."
 }

@@ -40,8 +40,10 @@ def chart(c):
 def render(doc):
     key=doc['id']
     title=text(doc['title']);intro=text(doc['summary']);topic=text(doc['category'])
-    if key in ('health','math','coverage','order'):
-        markup=(ROOT/f'templates/{key}.html').read_text().replace('@@TITLE@@',title).replace('@@INTRO@@',intro)
+    story=''.join('<div class="part"><small>'+label+'</small><p>'+text(doc[k])+'</p></div>'
+                  for k,label in [('challenge','Why it’s hard'),('approach','How we tackled it'),('swarm','Why a swarm can help'),('result','What we found')] if doc.get(k))
+    if key in ('health' ,'math','coverage','order'):
+        markup=(ROOT/f'templates/{key}.html').read_text().replace('@@TITLE@@',title).replace('@@INTRO@@',intro).replace('@@STORY@@',story)
     else:
         sources=''
         for link in doc.get('sources',[]):
@@ -55,9 +57,9 @@ def render(doc):
         if not visual: visual='<small>Evidence</small><p>'+text(doc.get('finding',doc['summary']))+'</p>'
         limits=text(doc.get('limits','Scope and limitations pending review.'))
         markup=f'''<section class="study" id="{key}"><div><small class="tag">{topic} · {esc(doc.get("status","Exploratory"))}</small>
-<h2>{title}</h2><p>{intro}</p><p>{limits}</p>{sources}<a href="records/{key}.json">Data ↓</a></div>
+<h2>{title}</h2><p>{intro}</p>{story}<p>{limits}</p>{sources}<a href="records/{key}.json">Data ↓</a></div>
 <div class="board">{visual}</div></section>'''
-    search=esc(' '.join(str(doc.get(k,'')) for k in ('category','title','summary','tags','finding','id')).lower())
+    search=esc(' '.join(str(doc.get(k,'')) for k in ('category','title','summary','tags','finding','id','result','challenge','approach','swarm')).lower())
     return markup.replace('<section ',f'<section data-topic="{topic}" data-search="{search}" ',1)
 
 def main():
@@ -69,7 +71,7 @@ def main():
     for path in sorted((ROOT/'findings').glob('*.json')):
         if path.stat().st_size>2_000_000:raise ValueError(f'{path} exceeds 2 MB. Link large datasets separately.')
         d=json.loads(path.read_text())
-        if not re.fullmatch('[a-z][a-z0-9-]{0,62}',path.stem) or d['id']!=path.stem or d['id'] in ('search','topic','join','count','studies','rates','curve','sweep','extra','lost','decode','equation','mosaic','y25','y26','matrix','detail'):
+        if not re.fullmatch('[a-z][a-z0-9-]{0,62}',path.stem) or d['id']!=path.stem or d['id'] in ('frontier','before','after','search','topic','join','count','studies','rates','curve','sweep','extra','lost','decode','equation','mosaic','y25','y26','matrix','detail'):
             raise ValueError(f'Invalid or reserved id in {path}')
         db.execute('INSERT INTO findings VALUES(?,?)',(d['id'],json.dumps(d,allow_nan=False)))
     docs=[json.loads(row[0]) for row in db.execute("""SELECT document FROM findings ORDER BY

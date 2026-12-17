@@ -7,7 +7,11 @@
 <main><form id="draft">
 <label>Research question<input id="title" required placeholder="What did you investigate?" maxlength="160"></label>
 <label>Topic<input id="topic" required placeholder="Math, health, astronomy…"></label>
-<label>What did you find?<textarea id="summary" required></textarea></label>
+<label>Why does this question matter?<textarea id="summary" required></textarea></label>
+<label>What makes it hard?<textarea id="challenge" required></textarea></label>
+<label>How did you tackle it?<textarea id="approach" required></textarea></label>
+<label>What could a swarm split up? What actually ran?<textarea id="swarm" required></textarea></label>
+<label>What did you find? Use everyday language.<textarea id="result" required></textarea></label>
 <label>What remains uncertain?<textarea id="limits" required></textarea></label>
 <label>Public source or reproducible method<input id="source" type="url" pattern="https://.*" required placeholder="https://"></label>
 <label>Chart<select id="kind"><option value="bars">Bars</option><option value="line">Line · equally spaced observations</option><option value="none">Text only</option></select></label>
@@ -20,10 +24,10 @@
 <script>
 const el=id=>document.getElementById(id),get=id=>el(id).value.trim(),put=(id,v)=>el(id).textContent=v;
 function preview(){
- el('submit').hidden=true;put('notice','');put('heading',get('title')||'Your question');put('desc',get('summary'));put('caveat',get('limits'));put('caption',get('metric')||'CHART');
+ el('submit').hidden=true;put('notice','');put('heading',get('title')||'Your question');put('desc',['summary','challenge','approach','swarm','result'].map(get).filter(Boolean).join(' '));put('caveat',get('limits'));put('caption',get('metric')||'CHART');
  const chart=el('chart');chart.replaceChildren();
  const id='study-'+get('title').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,48).replace(/-+$/,'');
- const d={id,title:get('title'),category:get('topic'),published:new Date().toISOString().slice(0,10),summary:get('summary'),limits:get('limits'),sources:[{label:'Evidence',url:get('source')}]};
+ const d={id,title:get('title'),category:get('topic'),published:new Date().toISOString().slice(0,10),summary:get('summary'),challenge:get('challenge'),approach:get('approach'),swarm:get('swarm'),result:get('result'),limits:get('limits'),sources:[{label:'Evidence',url:get('source')}]};
  if(get('kind')==='none'){chart.textContent='Text only';return d}
  const values=Object.create(null);
  for(const row of get('numbers').split('\n').filter(x=>x.trim())){

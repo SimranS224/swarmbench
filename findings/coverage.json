@@ -1,8 +1,8 @@
 {
   "id": "coverage",
-  "title": "Does one curve verify an entire figure?",
+  "title": "Can one spreadsheet check eleven curves?",
   "category": "Reproducibility",
-  "summary": "Figure 4 of BioModels 932 contains 11 simulated conditions. The archived spreadsheet has one biomass series. Only the last condition matched it within the 1% tolerance.",
+  "summary": "A published chart shows how a model behaves under eleven different starting conditions. The spreadsheet supplied to check it has just one column of results.",
   "published": "2026-12-17",
   "position": 3,
   "data": {
@@ -69,5 +69,9 @@
         "within_one_percent": true
       }
     ]
-  }
+  },
+  "challenge": "A column can have the right name and still represent only one experiment. A program that checks the heading alone could approve the whole chart.",
+  "approach": "We compared the saved numbers with each simulated curve. We counted a match only when the largest gap was at most 1% of the saved curve’s range.",
+  "swarm": "Each curve can go to a separate worker. A reviewer can look for missing conditions. This audit used deterministic code and a second calculation with the same solver.",
+  "result": "Only one of eleven curves matched. The file alone cannot verify the other ten. The original figure and simulation instructions still exist."
 }

@@ -1,8 +1,8 @@
 {
   "id": "math",
-  "title": "Right count. Wrong record. Can we find the swap?",
+  "title": "Can you spot the wrong name on a list?",
   "category": "Applied math",
-  "summary": "We deliberately replaced one record with another in batches of up to 14. The count never changed. Adding a one-byte check let us locate 5,754 of 5,754 planted swaps. Consecutive labels uniquely located 3,876.",
+  "summary": "Imagine a school trip. Seven children get on the bus. The teacher expected seven, but one child stayed home and another took their seat. A head count gives no warning. The same mistake can happen when teams count records in a research database.",
   "published": "2026-12-17",
   "position": 2,
   "data": {
@@ -22,5 +22,9 @@
       "exactly_localized": 1012,
       "unique_using_sequential_labels": 694
     }
-  }
+  },
+  "challenge": "If all you get back is a total, every swap looks identical. Even in a group of 14, there are 182 ways to replace one record with another.",
+  "approach": "Give each record a carefully chosen number. Have the worker send one extra number with the count. Compare it with a trusted copy. Each possible swap changes that number in a different way.",
+  "swarm": "Workers can check separate groups in parallel. A reviewer can then identify the exact pair to inspect. Our OpenAgentSwarm trial used two scripted roles on one machine.",
+  "result": "We found both records in all 5,754 deliberately planted swaps. Ordinary consecutive numbers identified 3,876. This works for one swap in a known group, with a trusted reference."
 }
