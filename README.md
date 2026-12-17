@@ -17,3 +17,24 @@ Start with an independent recount of one case. File a review with the selected f
 
 ## Private compute
 A maintainer with Modal credentials can deploy with `modal deploy modal_worker.py` and invoke `python dispatch.py` for digest approval instructions. Only run the dispatcher on one designated coordinator. It reserves $1 per unique approved archive per UTC month with a $100 local ceiling. Failures retain the reservation. Private Modal calls made outside the dispatcher are outside that ledger. No GPU or user-provided code is enabled.
+
+## Publish one finding
+
+Open the [draft editor](https://simrans224.github.io/swarmbench/submit.html) for a local preview, or add one file under findings/. The file name must match its lowercase id plus .json. Send a pull request. GitHub checks the build on PRs and publishes after merge to main. Never submit private inputs. Public repositories expose the entire draft history.
+
+```json
+{
+  "id": "example-sample",
+  "published": "2026-12-17",
+  "category": "Example",
+  "title": "How many observations passed?",
+  "summary": "Illustrative example only.",
+  "limits": "Synthetic data.",
+  "data": {"First": 3, "Second": 7},
+  "custom": {"new_fields": ["any JSON"]}
+}
+```
+
+Numeric maps automatically become bars. For multiple charts, add a charts array with objects containing title, type (bars or line), values (label to number map) and optional unit. Lines assume equally spaced observations. For a text study use finding. Optional sources take label and https URL as url. Arbitrary additional keys survive in the JSON document without a migration. HTML inputs are escaped. The four original interactive studies use custom templates.
+
+Git is the authoritative document store. Each build regenerates [SQLite](https://simrans224.github.io/swarmbench/findings.sqlite) with an id and a JSON document per study, [catalog](https://simrans224.github.io/swarmbench/catalog.json), per-record JSON under records/ and static HTML. Run python3 publish.py then python3 -m http.server --directory docs for a local preview. Edit findings/*.json, not the generated snapshots. Use the live records/order.json data to refresh local replay inputs if necessary.

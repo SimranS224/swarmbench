@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>New finding · SwarmBench</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f7f0;color:#12372d;margin:30px auto;width:min(1060px,92%);font:16px/1.5 system-ui}h1,h2{font:normal 52px/1 Georgia;letter-spacing:-.04em}h2{font-size:36px;margin:14px 0}a{color:inherit}main{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}label,small{font-size:13px;font-weight:600}label{display:block;margin-bottom:15px}input,textarea,select{display:block;width:100%;padding:10px;margin-top:4px;border:1px solid #b3bfb7;border-radius:7px;font:16px system-ui;background:white;color:inherit}textarea{min-height:88px}aside{position:sticky;top:20px;min-width:0;overflow-wrap:anywhere}article{background:#12372d;color:white;padding:25px;border-radius:18px}button,.next{cursor:pointer;display:inline-block;border:0;background:#143b32;border-radius:22px;padding:12px 18px;color:white;font:15px system-ui;margin:4px;text-decoration:none}svg{width:100%}.next{background:#d5edbd;color:#12372d}i{display:block;height:12px;background:#beec94;border-radius:3px;margin:4px 0 12px}#notice{color:#954527}@media(max-width:700px){main{grid-template-columns:1fr}aside{position:static}h1{font-size:40px}}
+</style>
+<a href="./">← SwarmBench</a><h1>Share a finding</h1>
+<p>Use public, aggregate results only. Your draft stays in this browser until you submit it through GitHub.</p>
+<main><form id="draft">
+<label>Research question<input id="title" required placeholder="What did you investigate?" maxlength="160"></label>
+<label>Topic<input id="topic" required placeholder="Math, health, astronomy…"></label>
+<label>What did you find?<textarea id="summary" required></textarea></label>
+<label>What remains uncertain?<textarea id="limits" required></textarea></label>
+<label>Public source or reproducible method<input id="source" type="url" pattern="https://.*" required placeholder="https://"></label>
+<label>Chart<select id="kind"><option value="bars">Bars</option><option value="line">Line · equally spaced observations</option><option value="none">Text only</option></select></label>
+<label>Chart title<input id="metric" placeholder="e.g. Records checked"></label>
+<label>Values · one label and number per line<textarea id="numbers" placeholder="Group A, 42&#10;Group B, 59"></textarea></label>
+<button type="submit">Copy finding &amp; continue</button><button type="button" id="save">Save JSON</button>
+</form>
+<aside><small>LIVE PREVIEW</small><h2 id="heading">Your question</h2><p id="desc"></p><article><small id="caption">CHART</small><div id="chart"></div></article><p id="caveat"></p><p id="notice" role="status"></p>
+<div id="submit" hidden><a class="next" id="open" target="_blank" rel="noopener">Open GitHub editor ↗</a><p>Paste the copied JSON in the new file and propose the change. A maintainer reviews it before publication. Approved changes automatically rebuild the site.</p></div></aside></main>
+<script>
+const el=id=>document.getElementById(id),get=id=>el(id).value.trim(),put=(id,v)=>el(id).textContent=v;
+function preview(){
+ el('submit').hidden=true;put('notice','');put('heading',get('title')||'Your question');put('desc',get('summary'));put('caveat',get('limits'));put('caption',get('metric')||'CHART');
+ const chart=el('chart');chart.replaceChildren();
+ const id='study-'+get('title').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,48).replace(/-+$/,'');
+ const d={id,title:get('title'),category:get('topic'),published:new Date().toISOString().slice(0,10),summary:get('summary'),limits:get('limits'),sources:[{label:'Evidence',url:get('source')}]};
+ if(get('kind')==='none'){chart.textContent='Text only';return d}
+ const values=Object.create(null);
+ for(const row of get('numbers').split('\n').filter(x=>x.trim())){
+ const split=row.lastIndexOf(','),label=row.slice(0,split).trim(),v=row.slice(split+1).trim();
+ if(split<1||!label||!v||!Number.isFinite(+v)||Object.hasOwn(values,label))throw Error('Use a unique label, a comma and a number on each line.');
+ values[label]=+v;
+ }
+ const vs=Object.values(values),lo=Math.min(0,...vs),span=Math.max(0,...vs)-lo||1;
+ if(vs.length>100)throw Error('Limit charts to 100 values.');
+ if(get('kind')==='line'&&vs.length>1){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 400 135');
+ const line=document.createElementNS(svg.namespaceURI,'polyline');line.setAttribute('points',vs.map((v,i)=>(8+384*i/(vs.length-1))+','+(122-110*(v-lo)/span)).join(' '));line.setAttribute('stroke','#beec94');line.setAttribute('fill','none');line.setAttribute('stroke-width','3');svg.append(line);chart.append(svg)
+ }
+ for(const [k,v] of Object.entries(values)){const row=document.createElement('div');row.textContent=k+' · '+v;chart.append(row);
+ if(get('kind')==='bars'){const bar=document.createElement('i');bar.style.marginLeft=(Math.min(0,v)-lo)*100/span+'%';bar.style.width=Math.abs(v)*100/span+'%';if(v<0)bar.style.background='#ffa686';chart.append(bar)}}
+ d.charts=[{type:get('kind'),title:get('metric'),values}];return d;
+}
+function build(){
+ if(!el('draft').reportValidity())return;
+ const d=preview();
+ if(d.charts&&(!get('metric')||Object.keys(d.charts[0].values).length<(get('kind')==='line'?2:1)))throw Error('Enter a chart title and values, or select text only.');
+ return d
+}
+const fail=e=>put('notice',e.message);
+el('draft').oninput=()=>{try{preview()}catch(e){fail(e)}};
+el('draft').onsubmit=async e=>{e.preventDefault();try{const d=build();if(!d)return;await navigator.clipboard.writeText(JSON.stringify(d,null,2));el('open').href='https://github.com/SimranS224/swarmbench/new/main/findings?filename='+d.id+'.json';el('submit').hidden=false;put('notice','Copied. Paste into the GitHub editor.');el('submit').scrollIntoView()}catch(e){fail(e)}};
+el('save').onclick=()=>{try{const d=build();if(!d)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download=d.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}catch(e){fail(e)}};
+</script></html>

@@ -1,0 +1,26 @@
+{
+  "id": "math",
+  "title": "Right count. Wrong record. Can we find the swap?",
+  "category": "Applied math",
+  "summary": "We deliberately replaced one record with another in batches of up to 14. The count never changed. Adding a one-byte check let us locate 5,754 of 5,754 planted swaps. Consecutive labels uniquely located 3,876.",
+  "published": "2026-12-17",
+  "position": 2,
+  "data": {
+    "2025": {
+      "records": 24869,
+      "shards": 1777,
+      "resolved_records": 400,
+      "injected_substitutions": 4742,
+      "exactly_localized": 4742,
+      "unique_using_sequential_labels": 3182
+    },
+    "2026": {
+      "records": 10192,
+      "shards": 729,
+      "resolved_records": 86,
+      "injected_substitutions": 1012,
+      "exactly_localized": 1012,
+      "unique_using_sequential_labels": 694
+    }
+  }
+}

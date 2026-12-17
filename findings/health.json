@@ -1,0 +1,34 @@
+{
+  "id": "health",
+  "title": "Which genetic records get left out?",
+  "category": "Health data",
+  "summary": "We followed 35,061 ClinVar records where three submissions disagreed. When two leaned benign, the disagreement was more likely to clear by July than when two were uncertain.",
+  "published": "2026-12-17",
+  "position": 1,
+  "data": {
+    "2025": {
+      "benign_majority": {
+        "conflicting": 10232,
+        "benign": 343,
+        "uncertain": 4
+      },
+      "uncertain_majority": {
+        "conflicting": 14237,
+        "benign": 25,
+        "uncertain": 28
+      }
+    },
+    "2026": {
+      "benign_majority": {
+        "conflicting": 3331,
+        "benign": 67,
+        "uncertain": 1
+      },
+      "uncertain_majority": {
+        "conflicting": 6775,
+        "benign": 10,
+        "uncertain": 8
+      }
+    }
+  }
+}

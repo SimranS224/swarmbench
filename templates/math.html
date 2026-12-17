@@ -1,0 +1,6 @@
+<section class="study" id="math"><div><small class="tag">02　/　Applied math · Controlled experiment</small><h2>@@TITLE@@</h2><p>@@INTRO@@</p>
+<p>We applied a known mathematical construction from Edgar Arakelyan’s Erdős work. This solves a narrow audit problem. It doesn’t settle Erdős #530 or establish that the database contained these errors.</p>
+<details><summary>Why one byte works</summary><p>There are 14 × 13 = 182 ways to remove one slot and add another. With these Singer labels, each ordered subtraction gives a different remainder modulo 183. The remainder fits in one byte. We require a trusted reference, a known batch and exactly one substitution. Multiple changes can look identical.</p><a href="https://github.com/earakely-scale/erdos/blob/319a331ca64868ebbc68d98294c64b13314a2ac8/experiments/erdos530/check.py">Source of the labels</a> · <a href="method.md">Audit method</a></details></div>
+<div class="board"><small>Try a swap　/　Illustrative batch</small><h3>Move one record</h3><p>Pick two different slots. The decoder gets only the change in the checksum.</p>
+<div class="pair"><label>Remove slot<select id="lost"></select></label><label>Add slot<select id="extra"></select></label></div>
+<p id="equation"></p><div id="decode" aria-live="polite"></div></div></section>

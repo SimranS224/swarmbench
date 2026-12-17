@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102e29">
+<title>SwarmBench — Math & health findings</title>
+<meta name="description" content="Explore a one-byte math puzzle, a ClinVar evidence audit and scientific reproducibility results.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f0;color:#122f29;font:16px/1.55 system-ui}main{width:min(1100px,91%);margin:auto}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding:23px 0;border-bottom:1px solid #cccec4}nav{font-size:14px;gap:22px}a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.logo{font:bold 23px system-ui;letter-spacing:-1px;display:flex;align-items:center;gap:10px}.logo i{width:27px;height:27px;background:radial-gradient(circle,#167b55 3.5px,transparent 4px) 0 0/9px 9px;transform:rotate(15deg)}
+.cta{display:inline-block;background:#143b32;color:white;padding:11px 17px;border-radius:30px;text-decoration:none;font-size:14px}
+small,.tag{font:600 11px/1.55 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}.tag{color:#156745}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:end;gap:5vw;padding:52px 0 36px}h1,h2,h3{font:normal clamp(48px,6.5vw,87px)/.99 Georgia;letter-spacing:-.052em;margin:16px 0 0}h1 em{color:#167552}h2{font-size:clamp(35px,4vw,52px);margin:0 0 16px}h3{font-size:30px;letter-spacing:-.035em}p{color:#465f54;margin:14px 0;max-width:68ch}.hero p{font-size:18px;margin-bottom:3px}
+.board{background:#102e29;color:#f1f6ee;border-radius:22px;overflow:hidden;padding:clamp(14px,3.4vw,40px)}.board small{color:#a4c5b6}.board p{color:#c3d6cb}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#c3d6cb}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.matrix{margin:23px 0 13px}.grid{display:grid;grid-template-columns:1.7fr repeat(6,1fr);gap:6px;align-items:stretch;margin-bottom:6px}.grid span{font-size:14px;align-self:center}.grid small{text-align:center;letter-spacing:0}.grid small:first-child{text-align:left}
+button{cursor:pointer;color:inherit;font:inherit;border:0;border-radius:7px;background:#20433b;min-height:48px;display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap;padding:6px}
+button:hover,button[aria-pressed=true]{background:#36594d;outline:1px solid #ddf9ad}button i{width:clamp(6px,1.05vw,12px);height:16px;border-radius:3px}button i:only-child{width:12px}.yes{background:#bded88}.no{background:#fb9b79}.na{background:#73918a}
+#detail{border-top:1px solid #426056;margin-top:24px;padding-top:19px}.decision{padding:10px 0;border-bottom:1px solid #325048;display:grid;grid-template-columns:1fr 1fr;gap:14px;font:13px/1.45 monospace;overflow-wrap:anywhere}.decision b{color:#bded88}.decision .bad{color:#ffad8d}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:42px 0 56px}.tiles article{border-top:1px solid #acbcaf;padding-top:15px}.num{font:normal 54px Georgia;letter-spacing:-.05em;display:block}
+details{border-top:1px solid #b5c2b8;padding:16px 0}summary{cursor:pointer;font-weight:600}footer{margin:40px 0;padding:30px;background:#e4ecdb;border-radius:18px}
+@media(max-width:750px){.hero,.tiles{grid-template-columns:1fr;gap:9px}.hero{padding:30px 0}.hero p{font-size:16px}nav{gap:13px;font-size:12px}nav a:first-child{display:none}.logo{font-size:19px}.grid{grid-template-columns:1.85fr repeat(6,1fr);gap:3px}.grid span{font-size:11px}.grid small{font-size:10px}button{gap:2px;padding:4px;align-content:center}button i{height:10px;width:6px}.board{margin:0 -2vw}.decision{font-size:11px}.tiles{gap:15px;margin:25px 0}.num{font-size:42px}.cta{padding:9px 12px}.tiles p{margin:5px 0}}
+.hero{grid-template-columns:1.25fr 1fr;align-items:center;padding:50px 0}h1{font-size:clamp(47px,6.4vw,80px)}
+.study{border-top:1px solid #acbcaf;padding:36px 0 44px;display:grid;grid-template-columns: .87fr 1.13fr;gap:5%;align-items:center}
+.study h2{font-size:clamp(32px,3.6vw,46px);margin-top:14px;line-height:1.04}.study .board{padding:clamp(18px,2.6vw,32px)}
+.study p{font-size:16px}.study details{font-size:14px;padding:12px 0}.study details p{font-size:14px}
+.study .board p{font-size:14px}.study .board strong{color:#c4ef94}.bar{height:17px;margin:8px 0 18px;background:#33554b;border-radius:4px;overflow:hidden}.bar i{display:block;background:#beec94;height:100%}.bar.peach i{background:#ffa686}
+.segment{display:flex;gap:5px}.segment button{font-size:13px;min-height:32px;padding:5px 10px}button[aria-pressed=true]{background:#c3eb9c;color:#15382d}
+.tagline{font:normal 40px Georgia;letter-spacing:-.035em;display:block;margin:20px 0 3px}
+label{font-size:13px}select{display:block;width:100%;font:normal 18px system-ui;background:#f8f7f0;color:#133b31;padding:8px;border-radius:6px;margin:6px 0;border:none}.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+#decode{border-top:1px solid #426056;padding-top:15px}.board .row{font-size:14px;gap:6px}
+#sweep{display:grid;grid-template-columns:repeat(11,1fr);height:150px;gap:6px;align-items:end;margin:22px 0 10px;border-bottom:1px solid #74988b}
+#sweep button{min-height:6px;background:#f4a282;display:block;padding:0;border-radius:5px 5px 0 0;width:100%}#sweep button:last-child{background:#bcf193}#sweep button[aria-pressed=true]{outline:2px solid white;outline-offset:2px}
+#curve{min-height:44px}#mosaic{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:18px}#mosaic i{background:#53746a;height:24px;border-radius:4px}#mosaic i.hit{background:#c2ef94}
+#math .board{background:#183936}.cta:hover{background:#176247}
+@media(max-width:750px){.study,.hero{grid-template-columns:1fr;gap:18px}.hero{padding:28px 0}.study{padding:26px 0 32px}nav a:first-child{display:inline}nav{gap:10px}header{gap:8px}.study .board{margin:0}.hero p{margin:0}header nav .cta{font-size:12px;padding:7px 10px}}
+ 
+.browse{justify-content:start;gap:12px;margin-bottom:25px}.browse input,.browse select{font:inherit;border:1px solid #a4b6a7;border-radius:10px;background:white;padding:11px;width:auto;min-width:0}.browse input{flex:1}.study[hidden]{display:none}.study{content-visibility:auto;contain-intrinsic-size:auto 480px}.study>*{min-width:0;overflow-wrap:anywhere}.study svg{display:block;width:100%;height:auto}.study .more{font-size:13px}.study .tagline{font-size:clamp(28px,4vw,46px)}.browse select{max-width:50%}.study .chart{padding:14px 0;border-top:1px solid #426056}.study .chart:first-child{border:0}.study a{overflow-wrap:anywhere}
+@media(max-width:480px){.logo{font-size:17px}header nav{font-size:12px}.browse small{width:100%}.hero h1{font-size:44px}.study{gap:12px}}
+</style>
+<main><header><div class="logo"><i></i>SwarmBench</div><nav><a href="#health">Health</a><a href="#math">Math</a><a class="cta" href="submit.html">Publish ↗</a></nav></header>
+<div class="hero"><div><div class="tag">Research notebook　/　December 2026</div><h1>Research<br><em>findings.</em></h1></div><p>Explore how we catch errors in health data, check scientific figures and measure whether AI decisions hold up. Select a study to see the evidence.</p></div>
+<nav class="browse"><input type="search" id="search" placeholder="Search findings" aria-label="Search findings"><select id="topic" aria-label="Filter by topic"><option value="">All topics</option>@@TOPICS@@</select><small id="count"></small></nav><div id="studies">@@STUDIES@@</div>
+
+
+
+<footer id="join"><small>Open research</small><h3>Help check the findings</h3><p>Share a recount, an alternative explanation or a new question using public data.</p><nav><a class="cta" href="submit.html">Add a finding ↗</a><a href="https://github.com/SimranS224/swarmbench/issues/new/choose">Review or propose</a><a href="catalog.json">Catalog ↓</a><a href="findings.sqlite">SQLite ↓</a><a href="findings.json">Study data ↓</a><a href="method.md">Methods</a></nav></footer></main>
+<script>
+const studies=Array.from(document.querySelectorAll('#studies .study'));
+function filterStudies(){
+ const q=document.getElementById('search').value.toLowerCase().trim(),topic=document.getElementById('topic').value;
+ for(const s of studies)s.hidden=(topic&&s.dataset.topic!==topic)||!s.dataset.search.includes(q);
+ document.getElementById('count').textContent=studies.filter(s=>!s.hidden).length+' of '+studies.length+' studies';
+}
+document.getElementById('search').oninput=filterStudies;
+document.getElementById('topic').onchange=filterStudies;
+filterStudies();
+const $=id=>document.getElementById(id),labels=[0,1,8,24,37,41,59,107,119,128,134,139,153,181],lookup=new Map();
+for(const [i,a] of labels.entries()){
+ for(const id of ['lost','extra'])$(id).add(new Option(i+1,i));
+ labels.forEach((b,j)=>{if(i!==j)lookup.set((b-a+183)%183,[i+1,j+1])})
+}
+function swap(){
+ const a=labels[$('lost').value],b=labels[$('extra').value],d=(b-a+183)%183;
+ $('equation').textContent='Count change = 0 · Checksum change = ('+b+' − '+a+') mod 183 = '+d;
+ const result=lookup.get(d);
+ $('decode').innerHTML=result?'<small>Decoded from '+d+'</small><strong class="tagline">Slot '+result[0]+' → '+result[1]+'</strong>':'Same slot. Pick two different slots.'
+}
+$('lost').value=5;$('extra').value=0;$('lost').onchange=$('extra').onchange=swap;swap();
+async function start(){
+ const data=await (await fetch('findings.json')).json();
+ function show(year){
+ for(const y of [2025,2026])$('y'+String(y).slice(-2)).setAttribute('aria-pressed',y===year);
+ const groups=Object.values(data.clinvar[year]).map(g=>{let k=g.benign+g.uncertain,n=k+g.conflicting;return {k,n,p:100*k/n}});
+ const [a,b]=groups;
+ $('rates').innerHTML='<strong class="tagline">'+(a.p/b.p).toFixed(2)+'× as likely</strong><p>Conflicts cleared by July · scale 0–4%</p>'+groups.map((g,i)=>'<div class="row"><span>'+(i?'Two uncertain':'Two benign-side')+'</span><b>'+g.p.toFixed(2)+'%</b></div><div class="bar '+(i?'peach':'')+'"><i style="width:'+g.p*25+'%"></i></div><p>'+g.k+' of '+g.n.toLocaleString('en-US')+' records</p>').join('')+'<p>Gap of '+(a.p-b.p).toFixed(2)+' percentage points. The benign-side majority made up <strong>'+ (100*a.n/(a.n+b.n)).toFixed(1)+'%</strong> of all cases and <strong>'+(100*a.k/(a.k+b.k)).toFixed(1)+'%</strong> of those that cleared.</p>'
+ }
+ $('y25').onclick=()=>show(2025);$('y26').onclick=()=>show(2026);show(2026);
+ for(const c of data.coverage.conditions){
+ const btn=document.createElement('button'),err=100*c.peak_error_as_fraction_of_csv_range;
+ btn.style.height=err/35*100+'%';btn.setAttribute('aria-label','Gp '+c.initial_Gp+', error '+err.toFixed(4)+'%');
+ btn.onclick=()=>{for(const b of $('sweep').children)b.setAttribute('aria-pressed',b===btn);
+ $('curve').textContent='Initial Gp '+c.initial_Gp.toFixed(1)+' · '+err.toFixed(err<1?4:2)+'% error · '+(c.within_one_percent?'Within tolerance':'Outside tolerance')};
+ $('sweep').append(btn);if(c.within_one_percent)btn.click()
+ }
+ const e=await (await fetch('evidence.json')).json();
+ for(const [name,records] of Object.entries(e.decisions))for(const id of Object.keys(e.grades)){
+ const cell=document.createElement('i');cell.title=name+' · '+id;
+ if(new Set(records.filter(r=>r.id==id).map(r=>r.file)).size===1)cell.className='hit';
+ $('mosaic').append(cell)
+ }
+}
+start().catch(()=>{$('rates').textContent='Reload to see the archive data.'})
+</script></html>
