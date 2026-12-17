@@ -1,0 +1,29 @@
+name: Propose a study
+description: Suggest a testable question using public data.
+title: "[Study] "
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: What could we learn and who benefits?
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Public source, license, version and cutoff
+      description: Exclude private or patient data and credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Baseline, measurable outcome and what would disprove the claim
+    validations:
+      required: true
+  - type: textarea
+    id: cost
+    attributes:
+      label: First five-minute task, expected compute and time
+    validations:
+      required: true
