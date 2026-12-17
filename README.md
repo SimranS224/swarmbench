@@ -10,3 +10,6 @@ This exploratory search used known cases and adapted to intermediate scores. Tre
 
 ## Contribute
 Start with an independent recount of one case. File a review with the selected filenames, source version, calculation and any discrepancies. Proposals go to human review for importance, feasibility and independent verification. Public text cannot trigger compute. The Modal worker only recomputes scores on approved data. The live inference study ran on exe.dev. No clinical use.
+
+## Private compute
+A maintainer with Modal credentials can deploy with `modal deploy modal_worker.py` and invoke `python dispatch.py` for digest approval instructions. Only run the dispatcher on one designated coordinator. It reserves $1 per unique approved archive per UTC month with a $100 local ceiling. Failures retain the reservation. Private Modal calls made outside the dispatcher are outside that ledger. No GPU or user-provided code is enabled.
