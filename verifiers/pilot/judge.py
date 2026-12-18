@@ -2,14 +2,28 @@
 from pathlib import Path
 import hashlib,json,time
 import llama_cpp as ll
+from score import check_games,unique_object
 base=Path(__file__).parent
 model=Path.home()/'.cache/biomodels-pilot/qwen.gguf'
 with model.open('rb') as f:
     digest=hashlib.file_digest(f,'sha256').hexdigest()
 if digest!='6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e':raise ValueError('model changed')
-games=json.loads((base/'games.json').read_text())
+games=json.loads((base/'games.json').read_text(),object_pairs_hook=unique_object)
+check_games(games)
 dest=base/'predictions.json'
-answers=json.loads(dest.read_text()) if dest.exists() else {}
+# Bind the checkpoint to the exact inference inputs before skipping any calls.
+manifest=base/'predictions.manifest.json'
+identity=dict(model=digest,llama_cpp=ll.__version__,
+              judge=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              games=hashlib.sha256(json.dumps(games,sort_keys=True).encode()).hexdigest())
+if dest.exists():
+    if not manifest.exists() or json.loads(manifest.read_text())!=identity:
+        raise ValueError('unmatched checkpoint. Archive predictions and manifest before restarting')
+    answers=json.loads(dest.read_text(),object_pairs_hook=unique_object)
+    if not set(answers)<={r['id'] for r in games}:raise ValueError('unknown decision')
+else:
+    answers={}
+    manifest.write_text(json.dumps(identity,indent=2))
 llm=ll.Llama(model_path=str(model),n_ctx=1024,n_threads=2,n_threads_batch=2,seed=41,verbose=False)
 grammar=ll.LlamaGrammar.from_string('root ::= "Y" | "N"',verbose=False)
 for row in games:

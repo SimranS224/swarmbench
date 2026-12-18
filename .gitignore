@@ -4,3 +4,4 @@ docs/catalog.json
 docs/findings.sqlite
 verifiers/pilot/predictions.json
 verifiers/pilot/predictions.tmp
+verifiers/pilot/predictions.manifest.json
