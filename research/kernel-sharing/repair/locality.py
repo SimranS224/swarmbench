@@ -62,3 +62,52 @@ def collect(out):
 
 if __name__ == '__main__' and len(sys.argv)==2:
     collect(Path(sys.argv[1]))
+
+
+def read(folder=ROOT/'locality', rounds=range(3,10)):
+    raw = {}
+    for rows in SHAPES:
+        with (folder/f'{rows}.csv').open() as f:
+            reader = csv.reader(f)
+            if next(reader) != 'seed,width,pattern,copies,round,position,kernel,us'.split(','):
+                raise ValueError('header mismatch')
+            for *values,method,value in reader:
+                s,w,p,c,r,pos = map(int, values)
+                key = rows,s,rows*w,p,r,method
+                us = float(value)
+                if (key in raw or s not in SEEDS or rows*w not in SIZES or p not in range(4)
+                    or c!=4 or r not in range(10) or pos not in (0,1) or not math.isfinite(us)
+                    or us<=0 or method!=('tiled','dot')[((r+s)&1)^pos]):
+                    raise ValueError(key)
+                raw[key] = us
+    if len(raw)!=len(SHAPES)*len(SEEDS)*len(SIZES)*4*20:
+        raise ValueError('missing measurement')
+    return {key:tuple(median(raw[key+(r,k)] for r in rounds) for k in ('tiled','dot'))
+            for key in product(SHAPES,SEEDS,SIZES,range(4))}
+
+
+def compare(data):
+    common,aware = [],[]
+    for rows,s,n in product(SHAPES,SEEDS,SIZES):
+        a,b = data[rows,s,n,0],data[rows,s,n,3]
+        def loss(t,i):
+            return 100*(t[i]/min(t)-1)
+        common.append(min(loss(a,i)+loss(b,i) for i in (0,1))/2)
+        aware.append((loss(a,int(n>38912))+loss(b,int(n>77824)))/2)
+    return mean(common),mean(aware)
+
+
+def report(data):
+    for rows,n in product(SHAPES,SIZES):
+        by_pattern = [[data[rows,s,n,p] for s in SEEDS] for p in range(4)]
+        a = [100*(e/d-1) for e,d in by_pattern[0]]
+        b = [100*(d/e-1) for e,d in by_pattern[3]]
+        print(rows,n,'flips',sum(x>0 and y>0 for x,y in zip(a,b)),
+              'median penalty',round(median(a),2),round(median(b),2),
+              'min',round(min(a),2),round(min(b),2),
+              'packed wins',*[sum(d<e for e,d in pairs) for pairs in by_pattern])
+    print('best common and frozen aware mean %',compare(data))
+
+
+if __name__ == '__main__' and len(sys.argv)==1:
+    report(read())
