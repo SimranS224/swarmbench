@@ -19,16 +19,20 @@ GRID = range(16)
 ARMS = ('isolated', 'board', 'serial')
 
 
-def load(rows):
+def load(rows, folder='raw', seeds=SEEDS, reuse_counts=REUSE, indices=GRID,
+         offset=49152, step=12288):
     cells = {}
     positions = set()
-    with (ROOT / 'raw' / f'{rows}.csv').open() as f:
-        for line in csv.DictReader(f):
+    with (ROOT / folder / f'{rows}.csv').open() as f:
+        reader = csv.DictReader(f)
+        if reader.fieldnames != 'seed,width,reuse,copies,round,position,kernel,us'.split(','):
+            raise ValueError('bad header')
+        for line in reader:
             seed, width, reuse, copies, rnd, pos = map(int, list(line.values())[:6])
-            i, remainder = divmod(width * rows - 49152, 12288)
+            i, remainder = divmod(width * rows - offset, step)
             key = seed, reuse, i, rnd
             k, us = line['kernel'], float(line['us'])
-            if (remainder or seed not in SEEDS or i not in GRID or reuse not in REUSE
+            if (remainder or seed not in seeds or i not in indices or reuse not in reuse_counts
                     or copies != 2 or rnd not in range(10) or pos not in (0, 1)
                     or k not in ('tiled', 'dot') or not math.isfinite(us) or us <= 0
                     or (key, pos) in positions or (key, k) in cells):
@@ -39,7 +43,7 @@ def load(rows):
     def times(rounds):
         return {(seed, b, i): tuple(median(cells[(seed, b, i, r), k] for r in rounds)
                                    for k in ('tiled', 'dot'))
-                for seed, b, i in product(SEEDS, REUSE, GRID)}
+                for seed, b, i in product(seeds, reuse_counts, indices)}
     return times(range(3)), times(range(3, 10))
 
 
