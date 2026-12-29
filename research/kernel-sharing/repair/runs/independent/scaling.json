@@ -1,0 +1,34 @@
+{
+  "56": {
+    "prompt": "CPU kernel timings, alternating matrices every two calls.\nWeight counts in thousands: 82 92 102 113 123 133 143.\nPositive means packed faster. Negative means expanded faster.\n40 rows, percent: -4.5 -0.3 +1.5 +2.5 +4.0 +6.5 +13.4\n80 rows, percent: -7.1 -1.8 -0.3 +1.0 +1.0 +3.9 +13.0\nEstimate how the crossing shifts as row count grows.\nFor 56 rows choose the threshold above which to use packed. Output one integer in thousands only.",
+    "system": "You choose a kernel threshold. Output one integer between 70 and 155 in thousands of weights. Nothing else.",
+    "model": "basecompute/Qwen3-4B-Instruct-2507",
+    "answer": "113",
+    "usage": {
+      "completion_tokens": 4,
+      "prompt_tokens": 195,
+      "total_tokens": 199,
+      "prompt_tokens_details": {
+        "cached_tokens": 160
+      }
+    },
+    "finish": "stop",
+    "seconds": 0.343
+  },
+  "112": {
+    "prompt": "CPU kernel timings, alternating matrices every two calls.\nWeight counts in thousands: 82 92 102 113 123 133 143.\nPositive means packed faster. Negative means expanded faster.\n40 rows, percent: -4.5 -0.3 +1.5 +2.5 +4.0 +6.5 +13.4\n80 rows, percent: -7.1 -1.8 -0.3 +1.0 +1.0 +3.9 +13.0\nEstimate how the crossing shifts as row count grows.\nFor 112 rows choose the threshold above which to use packed. Output one integer in thousands only.",
+    "system": "You choose a kernel threshold. Output one integer between 70 and 155 in thousands of weights. Nothing else.",
+    "model": "basecompute/Qwen3-4B-Instruct-2507",
+    "answer": "112",
+    "usage": {
+      "completion_tokens": 4,
+      "prompt_tokens": 196,
+      "total_tokens": 200,
+      "prompt_tokens_details": {
+        "cached_tokens": 160
+      }
+    },
+    "finish": "stop",
+    "seconds": 0.347
+  }
+}
