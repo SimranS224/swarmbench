@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "kind": "counterexample",
+  "claim": "Shape, weight frequencies and immediate repeats do not determine the faster kernel. In 12 paired comparisons packed won ABCD order but expanded won AB then CD blocks, even though neither schedule immediately repeats a matrix.",
+  "conditions": "One Apple M4, integer matrix-vector kernels, 57344 weights per matrix, 32 or 64 rows, four distinct matrices, six seeds each, 2048 independent requests, precomputed 64-request windows. Kernel time excludes queueing and schedule construction.",
+  "method": "For each schedule and seed compare per-call medians of rounds 3 to 9. Compare both kernels across schedules. Original output positions checked against integer references. Run python3 queue_score.py. Kernel sources are in the parent directory's kernels folder.",
+  "tags": ["m4", "dispatch", "weight-reuse", "request-order"],
+  "evidence": ["requests.csv", "requests_test.c", "queue_score.py", "REQUESTS.md"],
+  "license": "unknown",
+  "split": "research",
+  "depends_on": ["3df6e6009aee13ee83c8ff65776e6c5e072fc19ac3c05d21d7a082737c287c47"]
+}

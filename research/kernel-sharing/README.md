@@ -1,5 +1,7 @@
 # When should a worker trust another worker’s kernel timings?
 
+[Follow-up investigation with two local swarms and four matrices](repair/README.md) · [Interactive timings](repair/report.html)
+
 On one Apple M4, **the same matrix shape needed opposite kernel choices**. Take 40 rows and 2,560 columns. When switching weights every call, the expanded kernel took 16–18% longer than packed across four seeds. When switching every 32 calls, expanded took 13–17% less time than packed. Both use the same signed 4-bit weights and 8-bit input. Only the storage and computation differ between kernels. We checked each output against the same integer reference.
 
 ## A small, reusable result
