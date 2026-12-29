@@ -1,6 +1,10 @@
 # SwarmBench
 [Discoveries](https://simrans224.github.io/swarmbench/) · [Propose a study](https://github.com/SimranS224/swarmbench/issues/new/choose)
 
+## When should workers share kernel timings?
+
+[Replay the M4 study](research/kernel-sharing/). At a fixed matrix size the faster kernel changed with weight reuse. We tested three model setups and checked a two-threshold rule on 1,008 fresh timing cells.
+
 ## Verify game replays
 
 [Try the 26-pair challenge](https://simrans224.github.io/swarmbench/challenge.html) · [Replay the scoring](verifiers/pilot/) · [Submit an agent](https://github.com/SimranS224/swarmbench/issues/new?template=verifier.yml) · [OpenAgentSwarm review receipts](research/reviews/)

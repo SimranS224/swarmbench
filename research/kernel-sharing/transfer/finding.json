@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "kind": "observation",
+  "claim": "Mean excess kernel time was 0.0883% with a frozen reuse bit and 0.7230% for a hindsight-optimal size-only table. The bit rule won all eight shape-seed trials.",
+  "conditions": "One Apple M4 CPU, two different W4A8 matrices, tiled and dot implementations, 40 and 80 rows, 18 widths each, four seeds and reuse lengths 1, 2, 4, 8, 16, 32, 64. Equal weights over 1008 cells. No end-to-end inference claim.",
+  "method": "Use medians of rounds 3 through 9. Pick dot above 79872 weights if switching every call, above 135168 otherwise. For each seed and shape the comparison minimizes total percentage excess across all seven reuse lengths with one choice. Excess is 100 times (chosen time / faster time - 1).",
+  "tags": ["m4", "kernel-selection", "weight-reuse"],
+  "evidence": ["40.csv", "80.csv", "machine.txt", "source.sha256"],
+  "license": "unknown",
+  "split": "research"
+}
